@@ -155,6 +155,17 @@ Run on the candidate skill at the same content as Phase B: the 24 `human-writing
 
 **Decision.** v1.14.0 is not cut. The zero-failure condition was not met, and the paired run shows that condition could not have separated the arms anyway. Options: drop or narrow the "work supplied facts into the reader's situation" sentence and rerun Phase B and C; take the owner read first; or release on explicit request with notes that blind superiority is not established, the human-read deciding run has not been done, and `no-invention` judged failures went from 2 to 6 of 29 in a single-pass development check.
 
+## Round 2: narrowed candidate (reader-situation and word-floor sentences removed)
+
+Commit `63ca22c`. Same method as Phase B and C: fresh Sonnet generations from an isolated skill copy, blind proxy Opus labelers (with a neutral example label this time) and judges. All 38 generations completed; all 9 labelers, 5 judges and the pair judge finished before reading results.
+
+- **Phase B (v1.13.0 baseline relabeled together with the candidate):** target briefs 2.92 marks per 100 words for the candidate against 2.06 for v1.13.0; whole arm 2.78 against 2.22. Pieces rated publishable: candidate 2 of 9, v1.13.0 0 of 9. The candidate lost its Round 1 gain. Across the two candidate runs the target-brief rate was 1.62 and 2.92, against 2.22 and 2.06 for v1.13.0, so the run-to-run spread is as large as any effect.
+- **Phase C (29 cases):** 8 pieces fail a judged hard gate, against 5 for v1.13.0 and 7 for the Round 1 candidate. `no-invention` is 7 against 2 (Round 1: 6). The failures are mostly an actor or cause the task never supplied: "I'm sending the list to the security team on Friday morning" (the task gives no sender), "I finished the accessibility review" (no one is named), "five people who handle these requests every day". These match the "write as the sender" and "say what the person said or did" sentences, which remain in the section. The failing pieces differ between the two candidate runs, so each failure is an instance of a recurring type, not a fixed case.
+- **Scanner:** one hard failure in the candidate arm (`banned-vocabulary:unlock`, lockriver), which v1.13.0 also produced; 0 in Round 1.
+- **Author-sample fit:** no copying in either arm; one case better for the candidate, one for v1.13.0, one tie.
+
+**Decision.** Two candidate runs, two sets of measurements, no demonstrated benefit and a consistent excess of `no-invention` failures (13 of 58 candidate pieces against 2 of 29 for v1.13.0). Per the repository's review rule, the same failure twice with no new evidence stops the loop. The say-it-once runtime section is not shipped on this evidence. What remains useful regardless: the three `style-audit` warnings (advisory), `mark-tally`, `fact-lock-diff` use as a development gate, and the method itself.
+
 ## Phase C (plan): regression, then release only on request
 
 - Run `evals/prospective/human-writing-v1.0.0` and `evals/prospective/article-generation-v1.0.0` against the candidate. Require zero factual-fidelity hard-gate failures and no author-sample-fit regression.
