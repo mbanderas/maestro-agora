@@ -100,6 +100,8 @@ Start with the information. Do not restate the heading or end every paragraph wi
 
 Use a conclusion only when the genre needs a judgment, recommendation, request, decision, or next step. Delete a recap that merely repeats the body.
 
+State a supplied limit, unmeasured outcome, or caveat once, beside the statement it bounds. In multi-paragraph `PLAIN` copy, do not make it the final sentence by default; a caveat-shaped close reads as hedging. End instead on the strongest fact, decision, or next step the material supports. Keep the limit last when the brief, the genre, a specialist reference, a disclosure, or exact text places it there, and in very short copy where it is the point.
+
 Keep private controls out of the output. Explain the actual action or limit instead of narrating its interpretation or verification.
 
 ## Apply every canonical anti-tell rule

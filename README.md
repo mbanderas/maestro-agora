@@ -98,7 +98,7 @@ The npm installer provides the broadest host coverage. Native plugin commands us
 
 Agora also has a skills-only package for submission to the public ChatGPT and Codex Plugins Directory. This repository does not yet claim an approved public listing. The package includes the released writing skill, its references and optional audit scripts, and a short onboarding skill that explains available tools. Core writing needs no external account or server.
 
-Maintainers can run `npm run plugin:pack` to validate the release and build `dist/maestro-agora-1.12.0.zip`. See [ChatGPT plugin submission](docs/chatgpt-plugin.md) for package contents, environment limits, testing, and publishing steps.
+Maintainers can run `npm run plugin:pack` to validate the release and build `dist/maestro-agora-1.13.0.zip`. See [ChatGPT plugin submission](docs/chatgpt-plugin.md) for package contents, environment limits, testing, and publishing steps.
 
 ## Quick start
 
@@ -419,13 +419,13 @@ The public repository and npm package must not contain raw or corrected transcri
 
 `npm run check` runs validation, deterministic tests, the exact package allowlist, and release hygiene. `npm run release:check` also verifies the versioned distribution approval and the complete approved payload. `npm pack` and `npm publish` invoke it through `prepack` and `prepublishOnly`.
 
-For v1.12.0, `evals/releases/v1.12.0.distribution.json` records owner authorization and exact approved content hashes. Missing approval, version mismatches, omitted or changed payload files, and unsupported release policies block publication. Distribution approval does not certify behavioral superiority.
+For v1.13.0, `evals/releases/v1.13.0.distribution.json` records owner authorization and exact approved content hashes. Earlier distribution records stay in place as history. Missing approval, version mismatches, omitted or changed payload files, and unsupported release policies block publication. Distribution approval does not certify behavioral superiority.
 
 `evals/releases/current.json` retains the historical v1.11.0 blind-evaluation contract. Its verifier remains available through `npm run eval:release` at the matching historical checkout; it is not reused as certification of a later release. Historical records and their locks remain unchanged. Live generation does not run inside unit tests.
 
 The versioned directories under `evals/blind/` are public pairwise-release artifacts, not permanently secret holdouts. `v1.2.0`, `v1.4.0`, `v1.5.0`, and `v1.7.0` are frozen by exact tree hashes in `evals/releases/locks.json`; validation fails on additions, deletions, or edits.
 
-`evals/prospective/article-generation-v1.0.0/` contains earlier article-generation development cases. Versioned manifests under `evals/blind/` and the earlier fixture sets remain available for regression analysis and historical reproducibility.
+`evals/prospective/human-read-v1.0.0/` holds briefs and tooling for blind reads of Agora output beside commissioned human writing; its README explains how to run a baseline and a deciding run. `evals/prospective/article-generation-v1.0.0/` contains earlier article-generation development cases. Versioned manifests under `evals/blind/` and the earlier fixture sets remain available for regression analysis and historical reproducibility.
 
 Deterministic tests verify instruction structure, routing contracts, static invariants, and evaluation-record shape. Versioned blind-evaluation tooling remains available for repeatable development analysis without turning model preference into a universal conversion claim.
 
@@ -445,6 +445,7 @@ The mandatory release gate checks skill structure, routing contracts, factual an
 
 | Version | What changed |
 |---|---|
+| 1.13.0 | Agora recasts a sentence instead of swapping a spaced or double hyphen in for a dash, and the style audit warns on that swap. A supplied limit is stated once beside what it bounds and no longer closes plain copy by default. Adds the human-read evaluation set and tooling for blind reads against human-written controls, plus a report-only fact-lock diff for maintainers. |
 | 1.12.0 | Improving human writing capabilities. |
 | 1.11.0 | Improved Human Writing Layer: articles use supplied first-party material in planning, outlining, drafting, and revision; plain-language passes remove internal review vocabulary from ordinary copy while preserving the user's facts, structure, and voice. |
 | 1.10.0 | Makes plain professional writing the default, separates compact runtime rules from maintainer research, ships the exact canonical human-voice source, adds task-only voice sketches and a deterministic style audit, routes technical language by job and audience, removes forced rhythm targets, and binds release checks to current human-writing evidence. |

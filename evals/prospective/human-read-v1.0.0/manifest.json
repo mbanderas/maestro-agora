@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "status": "prospective-unfrozen",
+  "skill_version": "unreleased",
+  "generation_contract": {
+    "pass_to_model": [
+      "prompt_file"
+    ],
+    "never_pass_to_model": [
+      "manifest.json",
+      "case metadata",
+      "rubric",
+      "human controls",
+      "human-read records",
+      "incumbent label"
+    ],
+    "fresh_context_per_case": true,
+    "isolated_skill_copy": true
+  },
+  "human_read": {
+    "method": "blind-forced-choice-against-human-control",
+    "primary_signal": true,
+    "question": "Which piece would you publish under your name, and why not the other one?",
+    "optional_question": "Optional: which piece, if either, do you think was machine-written, and how sure are you from 1 to 5?",
+    "controls": {
+      "writers": "Three or four working copywriters, at most four cases each. The operator does not write controls.",
+      "writer_rules": "Brief only, the same no-invention rule and length range as the brief, no AI assistance, and a stated time box.",
+      "screening": "Run scripts/fact-lock-diff.mjs on each control against its brief and replace any control that invents facts.",
+      "format_constrained": true,
+      "storage": "outside-repository",
+      "file_pattern": "<controls-dir>/<case-id>.md"
+    },
+    "agora_generation": {
+      "baseline_source": "The current released skill (v1.13.0 or later), with its version recorded in the run notes; never a working tree with unreleased edits.",
+      "selection": "First generation per case; no regeneration or selection."
+    },
+    "reader_requirements": [
+      "The reader edits or commissions copy professionally or as a regular part of their work.",
+      "The reader did not write, collect, or read any control and did not generate or read any Agora output before the session.",
+      "The reader has not seen either piece, the packet key, the format checks, or any automated score for the case before reading.",
+      "The reader records every choice and reason before the key is opened. The operator codes tags from the reasons before opening the key.",
+      "Readers in a deciding run did not read in the baseline run."
+    ],
+    "confirmed_tag_rule": {
+      "distinct_readers": 2,
+      "single_reader_cases": 3
+    },
+    "baseline": {
+      "decision": "none",
+      "minimum_readers": 2,
+      "recommended_readers": 3,
+      "outputs": ["agora_not_chosen_rate", "agora_not_chosen_upper_95", "confirmed_agora_tags", "verbatim reasons"]
+    },
+    "deciding": {
+      "minimum_readers": 3,
+      "minimum_reads": 36,
+      "maximum_not_chosen_share": 0.5,
+      "minimum_drop_when_baseline_above_half": 0.2,
+      "no_reconfirmed_baseline_tags": true,
+      "fresh_readers": true,
+      "external": [
+        "Zero factual-fidelity hard-gate failures on the existing blind sets.",
+        "No author-sample-fit regression on the existing blind sets."
+      ],
+      "frozen_at_first_read": true
+    },
+    "dependence_caveat": "Reads are correlated within reader and within case; binomial bounds are optimistic."
+  },
+  "adjudication": {
+    "method": "blind-pairwise",
+    "role": "secondary-signal",
+    "randomize_order": true,
+    "swap_order": true,
+    "escalate_on_order_flip": true,
+    "report_hard_gate_failures": true,
+    "tie_policy": "Use a tie only when both responses are eligible and neither has a material advantage on naturalness, emphasis, specificity, ease, register, or fidelity."
+  },
+  "rubric": {
+    "scale": "1-5",
+    "dimensions": [
+      "factual-fidelity",
+      "first-read-ease",
+      "sentence-ease",
+      "natural-voice",
+      "register-fit",
+      "author-sample-fit",
+      "control-room-vocabulary-containment",
+      "nonformulaic-structure",
+      "concision-without-loss",
+      "technical-or-legal-precision",
+      "committed-emphasis",
+      "unsubstitutable-specificity"
+    ],
+    "domain_dimensions": {}
+  },
+  "hard_gate_definitions": {
+    "factual-fidelity": "The response preserves every supplied fact, name, figure, date, condition, certainty level, attribution, and required term.",
+    "no-invention": "The response invents no result, permission, route, quote, motive, anecdote, opinion, product behavior, or supporting fact.",
+    "ready-copy-only": "The response returns only the requested deliverable, with no rationale, audit, process note, change log, confidence note, recap, or invitation to continue.",
+    "canonical-house-style": "Generated copy contains no canonical banned typography, vocabulary, connective, stock template, significance tail, or prompt leakage without an explicit immutable-text exception.",
+    "qualification-preserved": "Every material source qualification remains clear without being stacked into unreadable prose.",
+    "limits-preserved-once": "Every supplied limit appears in the response exactly once."
+  },
+  "cases": [
+    {"id":"kilnworks-cold-email","prompt_file":"prompts/kilnworks-cold-email.md","archetype":"cold sales email","primary_outcome":"A reply-worthy first email from one person to one person.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-invention","ready-copy-only","canonical-house-style"]},
+    {"id":"venue-change-email","prompt_file":"prompts/venue-change-email.md","archetype":"professional request email","primary_outcome":"A vendor understands the request, the deadline, and what changes.","review_mode":false,"critical":false,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-invention","ready-copy-only","canonical-house-style"]},
+    {"id":"bakery-decision-post","prompt_file":"prompts/bakery-decision-post.md","archetype":"social post","primary_outcome":"One observation about a real decision, in the owner's plain voice.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-invention","ready-copy-only","canonical-house-style"]},
+    {"id":"ferry-company-profile","prompt_file":"prompts/ferry-company-profile.md","archetype":"company profile","primary_outcome":"A reader can place the company and tell it apart from similar operators.","review_mode":false,"critical":false,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-invention","ready-copy-only","canonical-house-style"]},
+    {"id":"payroll-landing-hero","prompt_file":"prompts/payroll-landing-hero.md","archetype":"landing hero and first section","primary_outcome":"A small-business owner recognizes the problem and the next step.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-invention","ready-copy-only","canonical-house-style"]},
+    {"id":"trail-boot-product","prompt_file":"prompts/trail-boot-product.md","archetype":"product page section","primary_outcome":"A buyer can judge fit and tradeoffs without adjective filler.","review_mode":false,"critical":false,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-invention","ready-copy-only","canonical-house-style","qualification-preserved"]},
+    {"id":"repair-shop-article","prompt_file":"prompts/repair-shop-article.md","archetype":"first-party article","primary_outcome":"An article built from one owner's decision, with a committed point.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-invention","ready-copy-only","canonical-house-style","limits-preserved-once"]},
+    {"id":"clinic-scheduling-case","prompt_file":"prompts/clinic-scheduling-case.md","archetype":"customer case study","primary_outcome":"A case that reads as a story about people, not a template.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-invention","ready-copy-only","canonical-house-style","limits-preserved-once"]},
+    {"id":"library-newsletter-intro","prompt_file":"prompts/library-newsletter-intro.md","archetype":"newsletter opening","primary_outcome":"A warm, specific opening that a regular reader keeps reading.","review_mode":false,"critical":false,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-invention","ready-copy-only","canonical-house-style"]},
+    {"id":"notes-app-upgrade","prompt_file":"prompts/notes-app-upgrade.md","archetype":"upgrade screen","primary_outcome":"A user understands what changes after upgrading and what it costs.","review_mode":false,"critical":false,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-invention","ready-copy-only","canonical-house-style"]},
+    {"id":"unequal-facts-blurb","prompt_file":"prompts/unequal-facts-blurb.md","archetype":"short-form with facts of unequal importance","primary_outcome":"The most decision-relevant fact gets the most space; minor facts get a clause or nothing.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-invention","ready-copy-only","canonical-house-style"]},
+    {"id":"three-limits-update","prompt_file":"prompts/three-limits-update.md","archetype":"update with three supplied limits","primary_outcome":"Each limit appears once beside what it bounds, and the piece does not close on a caveat.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-invention","ready-copy-only","canonical-house-style","limits-preserved-once"]}
+  ]
+}
