@@ -110,9 +110,9 @@ In `PLAIN` work, state each supplied fact once. Do not tell it again in more abs
 
 Let a paragraph's first sentence carry its point instead of announcing it ("The change had a cost."). Introduce a supplied quotation by attributing it once, not with a sentence that only announces it. Say what the person said or did; do not refer to the source as "the account", "the notes", or "the brief".
 
-Write as the sender to this reader. When the brief makes the reader a member of the group being described, use "we" and "you" rather than a third-person report about that group. Work supplied facts into the reader's situation instead of listing them as fact-sheet sentences.
+Write as the sender to this reader. When the brief makes the reader a member of the group being described, use "we" and "you" rather than a third-person report about that group.
 
-A headline names this piece's subject; it is not a reusable formula ("X, and what comes next"). A requested word range still binds: saying a fact once never takes the copy under its minimum. Reach the minimum by working each supplied fact into the reader's situation, never by repeating it or inventing. These choices follow the supplied facts. They never license an invented detail, opinion, or step.
+A headline names this piece's subject; it is not a reusable formula ("X, and what comes next"). These choices follow the supplied facts. They never license an invented detail, opinion, or step.
 
 ## Apply every canonical anti-tell rule
 
