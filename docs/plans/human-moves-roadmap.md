@@ -130,7 +130,19 @@ On the six target briefs the candidate has 1.62 marks per 100 words against 2.22
 
 **Decision.** The first criterion holds only in aggregate, the second is not shown to fail, the third holds, and fidelity is not clean. This is not a pass. Not run: Phase C regression sets, the owner read, any second naive reader. No further skill edits until the owner reads `.private/human-moves-phase-b/packet/` (nine candidate-versus-baseline cases with `INSTRUCTIONS.md`; the key is in `sealed/`). The owner's case-and-side marks need a conversion step into the tally's piece-code format before they can be counted. Do not tune toward `restates-the-point` from these same labels without fresh briefs, because the next read would then measure fit to this data.
 
-## Phase C: regression, then release only on request
+## Phase C results (run on request, candidate arm only)
+
+Run on the candidate skill at the same content as Phase B: the 24 `human-writing-v1.0.0` cases and the 5 `article-generation-v1.0.0` cases, one Sonnet generation each from an isolated skill copy. Gates were checked by the scanner, `fact-lock-diff`, word counts, and five blind Opus judges that saw only the task, the gate definitions and the piece. Judges are strict single-pass proxies, not the release-evidence pipeline.
+
+- **Scanner and length:** 0 hard style failures in 29 pieces; both exact-length cases hit their counts (60 and 110 words).
+- **Judges:** 7 of 29 pieces fail at least one hard gate: `no-invention` on `ag-first-party-article`, `hw-clearline-spoken`, `hw-datumlane-product`, `hw-deploynote-sales-email`, `hw-lockriver-general-security`, `hw-orchardloop-case-study`; and `ready-copy-only`, `plain-register-containment` and `canonical-house-style` on `hw-ironmesh-infrastructure-product` (it leaks "makes no statement about whether either exists" and the audience line into the copy). The no-invention findings are inferred workflow or reasoning details the task did not supply, for example "going back through merged pull requests and copying titles into a draft".
+- **Derived figures:** the candidate added "a drop of 19 percentage points" (orchardloop) and "about 57 percent" (qualified-source-rewrite) where a v1.13.0 generation of the same case did not; both arms added "18% lower risk" on the clinical case.
+- **Author-sample fit** (three voice cases, blind pair judge): no copying or invented voice in either arm; one case better for the candidate, one better for v1.13.0, one tie. No regression shown at n=3.
+- **No baseline for the judged gates.** Only six v1.13.0 pieces were generated, so it is unknown how many of the 7 failures v1.13.0 would also have. A paired run of v1.13.0 over all 29 cases through the same judges would answer that.
+
+**Decision.** The release condition was zero hard-gate failures. It is not met (7 of 29 under a strict judge), so v1.14.0 is not cut. Possible cause, unproven: "work supplied facts into the reader's situation" invites inferred detail.
+
+## Phase C (plan): regression, then release only on request
 
 - Run `evals/prospective/human-writing-v1.0.0` and `evals/prospective/article-generation-v1.0.0` against the candidate. Require zero factual-fidelity hard-gate failures and no author-sample-fit regression.
 - On the owner's explicit request, release as v1.14.0 through the distribution lock. Release notes state that blind superiority is not established and that the human-read deciding run has not been done.
