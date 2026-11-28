@@ -146,6 +146,19 @@ test("forced rhythm generation is removed while diagnostics remain", () => {
   assert.match(voice, /Do not generate toward them/);
 });
 
+test("dash replacement recasts the sentence instead of substituting a hyphen", () => {
+  assert.doesNotMatch(skill, /or plain hyphen/);
+  assert.match(skill, /Never substitute a spaced hyphen \(` - `\) or a double hyphen for the dash/);
+  assert.doesNotMatch(canonical, /Replace an em dash with[^.]*hyphen/);
+});
+
+test("a supplied limit is stated once and does not close plain copy by default", () => {
+  assert.match(runtime, /State a supplied limit, unmeasured outcome, or caveat once, beside the statement it bounds/);
+  assert.match(runtime, /In multi-paragraph `PLAIN` copy, do not make it the final sentence by default/);
+  assert.match(runtime, /Keep the limit last when the brief, the genre, a specialist reference, a disclosure, or exact text places it there/);
+  assert.match(science, /End on the supplied scientific limit/);
+});
+
 test("ready-copy output and factual fidelity remain hard requirements", () => {
   assert.match(skill, /Never invent a name, figure, quotation, outcome, credential, permission, URL, product behavior, destination, or intermediate step/);
   assert.match(skill, /Return one ready-to-use result by default/);

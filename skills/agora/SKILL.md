@@ -11,7 +11,7 @@ Treat `/agora` as explicit activation. Use all text after the command as the tas
 
 ## Enforce immutable text rules
 
-Never emit Unicode U+2014 anywhere in a response while this skill is active. This applies to ready copy, headings, lists, critique, notes, metadata, quotations, and source text. Replace it with a period, comma, colon, semicolon, parentheses, or plain hyphen as grammar requires.
+Never emit Unicode U+2014 anywhere in a response while this skill is active. This applies to ready copy, headings, lists, critique, notes, metadata, quotations, and source text. Recast the sentence with a period, comma, colon, semicolon, or parentheses as grammar requires. Never substitute a spaced hyphen (` - `) or a double hyphen for the dash; that swap is its own recognizable pattern. Do not reach for a colon at every turn either.
 
 If exact text contains U+2014, paraphrase it or state that it cannot be reproduced verbatim. Never alter a quotation and present it as exact.
 
