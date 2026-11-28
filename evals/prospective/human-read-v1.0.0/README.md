@@ -77,7 +77,7 @@ Reads are correlated within a reader and within a case, so the bounds are optimi
 
 ## Development use of nine briefs
 
-Nine of these twelve briefs were used to develop the v1.14 candidate rules: their v1.13.0 outputs were labeled sentence by sentence and the candidate was checked against the same briefs (see `docs/plans/human-moves-roadmap.md`). They are development cases from then on, not fresh evidence. A deciding run that claims to measure the candidate must use briefs the candidate was not developed on, or the three briefs that were never generated, plus new briefs written for the run.
+Nine of these twelve briefs were used to develop the unreleased human-moves candidate rules: their v1.13.0 outputs were labeled sentence by sentence and the candidate was checked against the same briefs (see `docs/plans/human-moves-roadmap.md`). They are development cases from then on, not fresh evidence. A deciding run that claims to measure the candidate must use briefs the candidate was not developed on, or the three briefs that were never generated, plus new briefs written for the run.
 
 ## Secondary automated judge
 
