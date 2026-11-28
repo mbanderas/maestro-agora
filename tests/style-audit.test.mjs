@@ -60,6 +60,29 @@ test("plain register reports control words and added pattern families", () => {
   assert.ok(report.findings.some((item) => item.rule.startsWith("false-reframe:")));
 });
 
+test("hyphens standing in for a dash warn without flagging ordinary hyphen use", () => {
+  const flagged = auditText([
+    "The plan ships today - and the team knows why.",
+    "Pricing changed--again.",
+    "The export runs nightly -- every table included.",
+  ].join("\n"));
+  const dashFindings = flagged.findings.filter((item) => item.rule === "spaced-hyphen-dash");
+  assert.equal(dashFindings.length, 3);
+  assert.ok(dashFindings.every((item) => item.severity === "warning"));
+  assert.equal(flagged.pass, true);
+
+  const clean = auditText([
+    "- A list item",
+    "  - An indented list item",
+    "| Column | Value |",
+    "| --- | --- |",
+    "A well-known, long-term approach covers 5-10 seats and 2019 - 2021 records.",
+    "Run the audit with `report - json` or --json when needed.",
+    "> A quoted line - kept exact.",
+  ].join("\n"));
+  assert.equal(clean.findings.some((item) => item.rule === "spaced-hyphen-dash"), false);
+});
+
 test("CLI emits JSON and human reports without rewriting", async () => {
   const root = await mkdtemp(join(tmpdir(), "agora-style-audit-"));
   try {

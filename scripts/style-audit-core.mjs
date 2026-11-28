@@ -142,6 +142,17 @@ const scanRegex = (text, masked, regex, severity, category, rule, message, findi
   for (const match of masked.matchAll(regex)) findings.push(finding(text, match, severity, category, rule, message));
 };
 
+const SPACED_HYPHEN_DASH = /(?<=\S)[ \t]+-{1,2}[ \t]+(?=\S)|(?<=\p{L})--(?=\p{L})/gu;
+
+const dashSubstituteWarnings = (text, masked, findings) => {
+  for (const match of masked.matchAll(SPACED_HYPHEN_DASH)) {
+    const before = masked[match.index - 1] ?? "";
+    const after = masked[match.index + match[0].length] ?? "";
+    if (/\d/u.test(before) && /\d/u.test(after)) continue;
+    findings.push(finding(text, match, WARNING, "punctuation", "spaced-hyphen-dash", "A hyphen standing in for a dash is its own pattern; recast the sentence instead."));
+  }
+};
+
 const sentenceEntries = (text) => {
   const entries = [];
   let searchFrom = 0;
@@ -210,6 +221,7 @@ export function auditText(text, { register = "plain", exactTextRanges = [] } = {
 
   scanRegex(text, masked, /\u2014/gu, HARD, "punctuation", "u+2014", "Unicode U+2014 is forbidden outside exact text.", findings);
   scanRegex(text, masked, /[\u2018\u2019\u201c\u201d]/gu, HARD, "punctuation", "smart-quote", "Generated smart quotes are forbidden outside exact text.", findings);
+  dashSubstituteWarnings(text, masked, findings);
 
   for (const word of GENERIC_AI_VOCABULARY) {
     scanRegex(text, masked, new RegExp(`\\b${escapeRegExp(word)}\\b`, "giu"), HARD, "canonical", `banned-vocabulary:${word}`, "Canonical banned vocabulary requires an explicit exact-text exception.", findings);
