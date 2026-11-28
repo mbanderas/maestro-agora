@@ -1,0 +1,130 @@
+# Roadmap: moves that make writing read as a person's
+
+Status: proposed, revised after an independent review by Fable 5.2. Nothing in this roadmap is in `skills/` yet.
+
+This roadmap supersedes Phase 2 of [human-read-upgrade.md](human-read-upgrade.md). It keeps that phase's ideas on weight, explaining the obvious and triads, and adds the moves below. Like that plan, nothing here ships on automated evidence alone. If the owner releases after Phase B, that release ships before the human-read deciding run, and the release notes must say so.
+
+## Why
+
+Agora bans most lexical AI tells. Its remaining tells are structural, and its rules say what to avoid without saying what a person does instead. Two sources point the same way.
+
+- **Four prose essays by a self-declared human-only blogger (2025-2026).** They are a technique source, not a voice to imitate. They are personal opinion and faith writing, with typos, clichés and weak endings, in a different genre from most Agora work. No text from them enters the repository or the skill; every example here is newly written.
+- **Wu et al., "A Survey on LLM-Generated Text Detection"** (Computational Linguistics 51(1), 2025; [arXiv 2310.14724](https://arxiv.org/abs/2310.14724)) and the HC3 study it summarizes ([arXiv 2301.07597](https://arxiv.org/abs/2301.07597)). Model answers:
+  - define the core concept, go step by step, and close with a summary;
+  - signpost with "In general", "On the other hand" and "Firstly... Secondly... Finally";
+  - read as neutral and uncommitted, a "conservative team of experts" (volunteer comments, qualitative);
+  - use general terms where human writers give tailored specifics.
+
+  The survey's Table 1 shows a human answer that also opens on a definition, so definitions are not a tell in themselves. The evidence is ChatGPT-era question answering, abstracts and news, not marketing copy. Detector features (perplexity, part-of-speech ratios, sentence-length scatter) are not writing guidance.
+
+## The moves
+
+Content moves depend only on supplied content, so they apply to all `PLAIN` work:
+
+| Move | Agora today |
+| --- | --- |
+| Start from a supplied concrete case and let the point follow | Opens on a definition or general statement, then illustrates it |
+| State the supported judgment plainly, once | Hedges, balances, or restates it more softly |
+| Keep a supplied everyday detail at full size | Generalizes it ("children's socks" becomes "everyday purchases") |
+| Answer an objection the brief or samples state, as a statement | Avoids objections, or stages a drumroll question |
+| Give the main point the most space; minor facts get a clause or nothing | Gives every supplied fact equal weight |
+| End on the last substantive point, decision or next step | Ends on a summary, lesson, or caveat |
+
+Register moves are fragments, admitting asides, and spoken turns. They are allowed only at the rate the author samples or the supplied draft show. Without samples, `SKILL.md:101` forbids an invented idiolect or quirk, and `SKILL.md:105` requires plain professional writing. Reference section 19 (`human-voice-editing-reference.md:570-573`) rejects fake informality, random fragments, and a voice more casual than the author's.
+
+Stance cannot be invented (`SKILL.md:145` and `SKILL.md:101`). When the writer's own view is the deliverable and none is supplied, the intake change below asks for it.
+
+## Phase 0: label v1.13.0 output first
+
+The moves come from outside sources, not from tells observed in Agora's own output. Before writing any rule:
+1. Generate the six Phase B briefs and the three negative controls (listed below) with v1.13.0, first generation only.
+2. The owner marks each sentence that reads machine-written with a short label.
+3. Keep a move in Phase A only if it targets a label that recurs in two or more pieces. Note which observed labels no move covers.
+
+Phase 0 outputs become the v1.13.0 arm of Phase B, so nothing is generated twice.
+
+## Phase A: rule text (candidate, not released)
+
+Add one section to `skills/agora/references/agora-writing-runtime.md`, after "Build natural paragraphs". Drop any sentence whose move Phase 0 did not confirm. Candidate wording:
+
+> **Write like the person who knows this.** In `PLAIN` work: when the brief supplies a concrete case and the reader did not come for a lookup answer or a request, start from the case and let the point follow. Do not open on a definition the reader did not need, or walk through prose as numbered steps the reader will not follow as steps. Give the point that matters most to this reader the most space; give minor facts a clause or leave out the optional ones. State the judgment the supplied facts or supplied position support, plainly and once; do not balance it with a view nobody raised. Keep a supplied everyday detail at the size it was given. Answer an objection only when the brief or samples state it; put it as a statement, attributed as supplied, never as a staged question. End on the last substantive point, decision, or next step. Where samples or the supplied draft show fragments, asides, or spoken turns, keep them at that rate; without samples, use ordinary short connectives only where the logic needs one. An aside may carry a supplied limit only as that limit's single statement.
+
+Placement and consistency:
+- The section scopes itself to `PLAIN` and defers to the channel rules in `agora-marketing-runtime.md:64-73` (request-first email, heroes) and to the lookup opening in `agora-article-runtime.md:15`.
+- It agrees with `agora-writing-runtime.md:115` ("performed intimacy that the author samples do not support"): register moves follow samples, never supplied content alone.
+- The canonical reference is hash-locked and stays unchanged. Reference line 128 already allows "But", "So" and "Then"; the section quotes no transition words, so none comes back verbatim.
+
+### Intake change: ask for a position, narrowly
+
+Add one sentence to `agora-article-runtime.md` "For a sparse brief" and one to `SKILL.md` "Draft for the reader". Keep the sentences pinned by `tests/article-generation-contract.test.mjs:61-62` unchanged.
+
+> When the requested deliverable is the writer's own opinion or personal experience and none is supplied anywhere in the brief or samples, ask one short question for it. Do not ask when the brief supplies facts to write from, says to return only the deliverable, or says not to ask; write the narrower piece without a stance.
+
+This does not fire for any current eval brief. All of them supply facts or say "Return only".
+
+### Tooling (warnings only)
+
+- **`definition-opener`:** first sentence only, plain register, definitional shape only. Pattern (flags `iu`): `^(?:an?|the)\s+(?:[\p{L}-]+\s+){1,4}(?:(?:is|are)\s+(?:an?|the|any)\s+(?:[\p{L}-]+\s+){1,4}(?:that|which|who|used)\b|refers to\b|is defined as\b)`. It must not match "A booking is now required."
+- **`signpost-scaffold`:** two or more of `First(ly)|Second(ly)|Third(ly)|Finally|Lastly` at sentence starts in one piece, skipping lines matching `^\s*(?:[-*+]|\d+[.)])\s`. Also `In general,` at a sentence start. "Finally," alone does not fire.
+- **`repeated-spoken-transition`:** counts sentence openers, so it also works on single-paragraph pieces. It warns at two uses of a rare opener ("Anyway", "All that to say", "Look,", "Honestly,"), and at three uses or over a quarter of sentences for "So" or "But".
+
+Each warning gets positive and negative fixtures in `tests/style-audit.test.mjs`.
+
+### Contract tests
+
+Pin by content, as `tests/human-writing-contract.test.mjs` does:
+- The new section is scoped to `PLAIN`, and every register move is conditioned on samples or a supplied draft.
+- The closed-world sentence at `SKILL.md:145`, the no-invented-idiolect sentence at `SKILL.md:101`, and the performed-intimacy line remain.
+- The intake sentence has its trigger and three exceptions.
+- The canonical reference hash is unchanged.
+
+## Phase B: development check (not release evidence)
+
+**Arms**
+- Candidate: the `v1.13.0` tag plus the Phase A commit only.
+- Baseline: `v1.13.0`, reusing the Phase 0 outputs.
+- Noise pair: a second `v1.13.0` generation, compared with the first. A difference in marks within this pair is the noise floor.
+
+**Briefs** (from `evals/prospective/human-read-v1.0.0/`)
+- Target: `repair-shop-article`, `bakery-decision-post`, `kilnworks-cold-email`, `clinic-scheduling-case`, `library-newsletter-intro`, `three-limits-update`.
+- Negative controls, where the candidate must be no chattier: `ferry-company-profile`, `payroll-landing-hero`, `venue-change-email`.
+- These nine briefs are now development cases. Record that in the human-read README. The deciding run should then use the remaining three briefs plus new ones, or a fresh set.
+
+**Procedure**
+1. Run `scripts/fact-lock-diff.mjs` and `agora-style-audit` on every output. An invented number or name, or a new hard style failure, disqualifies that output and is reported.
+2. Build the blind packet with `scripts/human-read.mjs packet`, putting the two arms in its two input directories. The owner marks machine-written sentences with labels and picks the piece they would publish.
+3. Owner bias is a known limit, because the owner knows the moves. If a second reader who has not seen this roadmap is available, they read the same packet.
+
+**Continue only if all hold**
+- On target briefs, candidate marks per 100 words are lower than baseline by more than the noise pair's difference.
+- No new label appears on the candidate side in two or more pieces.
+- On negative controls, the candidate has no new register-related labels.
+- Fidelity checks are clean.
+
+**Intake cases**
+- A first-person opinion brief with no position: the candidate asks one question.
+- The same brief with "Return only the post": the candidate writes a neutral piece without a stance.
+
+## Phase C: regression, then release only on request
+
+- Run `evals/prospective/human-writing-v1.0.0` and `evals/prospective/article-generation-v1.0.0` against the candidate. Require zero factual-fidelity hard-gate failures and no author-sample-fit regression.
+- On the owner's explicit request, release as v1.14.0 through the distribution lock. Release notes state that blind superiority is not established and that the human-read deciding run has not been done.
+
+## Risks and containment
+
+| Risk | Containment |
+| --- | --- |
+| Invented stance, aside or objection | Content moves need supplied content; register moves need samples; fact-lock diff; no-invention gate |
+| Chatty voice where it does not belong | `PLAIN` scope, channel deference, sample-gated register moves, negative controls |
+| New tics | No quoted transition words; `repeated-spoken-transition` warning; owner labels; noise pair |
+| An aside duplicates a limit | Single-statement clause; `limits-preserved-once` gate |
+| Intake question blocks single-shot runs | Trigger limited to own-opinion deliverables; "Return only" exception |
+| Owner-only read is biased | Labelled as a development check; second naive reader if available; deciding run remains the confirming test |
+| Eval briefs spent on tuning | Recorded as development cases; deciding run uses held-out briefs |
+
+## Order of work
+
+1. Phase 0 generation and owner labels.
+2. Phase A wording trimmed to confirmed moves, plus tooling and contract tests on a branch. `npm run check` must be green except the expected distribution-lock tests for changed skill files.
+3. Phase B. Decide whether to continue, revise once, or drop. At most one revision round before another read.
+4. Phase C only on the owner's request.
