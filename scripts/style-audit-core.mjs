@@ -91,6 +91,11 @@ export const QUESTION_FRAGMENT_THEATER = /\b(?:the result|the answer|the problem
 export const CONVERSATIONAL_THEATER = /\b(?:here is the thing|let us be honest|think about it|imagine this|picture this|you know the feeling|the bottom line is)\b/giu;
 export const CORPORATE_HELPERS = /\b(?:provides the ability to|is designed to enable|helps to facilitate|allows users to|offers a way to|serves to|works to|aims to|seeks to|has the potential to)\b/giu;
 export const LEGALISTIC_LEAKAGE = /\b(?:with respect to|in relation to|insofar as|pursuant to|herein|therein|whereby|for the avoidance of doubt|where applicable|subject to the foregoing|constitutes|shall)\b/giu;
+// Review flags derived from blind labeling of Agora output. They are not hard
+// rules: each construction has legitimate uses.
+export const TRAILING_SO_CLAUSE = /,\s+so\s+(?!that\b)\S+/giu;
+export const SOURCE_AS_DOCUMENT = /\b(?:the|this) (?:account|brief|source|notes?)\s+(?:says?|gives?|reports?|records?|does not|cannot|only|suggests?|leaves?)\b|\b(?:in|from|by) the account\b/giu;
+export const ANNOUNCING_SENTENCE = /^(?:I am|I'm) writing\b|^I (?:want|wanted) to (?:tell|let) you\b|\bHere(?: is|'s) what\b|^That is the (?:sequence|order|plan)\b[^\n]*:/gimu;
 export const EMPTY_ANALYTICAL_ENDINGS = /\bthis (?:demonstrates that|indicates the importance of|provides a strong foundation for|creates a clear pathway to|supports the broader objective of|aligns with|reinforces|reflects)\b/giu;
 
 const HARD = "hard";
@@ -251,6 +256,11 @@ export function auditText(text, { register = "plain", exactTextRanges = [] } = {
   scanRegex(text, masked, CORPORATE_HELPERS, WARNING, "wording", "corporate-helper", "Replace a corporate helper phrase with a direct verb when meaning permits.", findings);
   if (register !== "legal" && register !== "audit") scanRegex(text, masked, LEGALISTIC_LEAKAGE, WARNING, "register", "legalistic-leakage", "Review legalistic wording outside a legal or audit register.", findings);
   scanRegex(text, masked, EMPTY_ANALYTICAL_ENDINGS, WARNING, "structure", "empty-analytical-ending", "Replace an empty analytical ending with the fact or needed inference.", findings);
+  if (register === "plain") {
+    scanRegex(text, masked, TRAILING_SO_CLAUSE, WARNING, "structure", "trailing-so-clause", "Review whether this so-clause spells out a consequence the reader already draws.", findings);
+    scanRegex(text, masked, SOURCE_AS_DOCUMENT, WARNING, "register", "source-as-document", "Say what the person said or did instead of naming the source material.", findings);
+    scanRegex(text, masked, ANNOUNCING_SENTENCE, WARNING, "structure", "announcing-sentence", "Review a sentence that announces what is coming instead of saying it.", findings);
+  }
 
   sentenceWarnings(text, masked, findings);
   paragraphWarnings(text, masked, findings);
