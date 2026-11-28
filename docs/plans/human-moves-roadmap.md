@@ -1,6 +1,6 @@
 # Roadmap: moves that make writing read as a person's
 
-Status: proposed, revised after an independent review by Fable 5.2. Nothing in this roadmap is in `skills/` yet.
+Status: Phase 0, Phase A and a proxy-labelled Phase B have been run on branch `feat/human-moves` (local, unreleased). See [Results so far](#results-so-far). The owner read in Phase B step 2 has not happened yet. Nothing here has shipped.
 
 This roadmap supersedes Phase 2 of [human-read-upgrade.md](human-read-upgrade.md). It keeps that phase's ideas on weight, explaining the obvious and triads, and adds the moves below. Like that plan, nothing here ships on automated evidence alone. If the owner releases after Phase B, that release ships before the human-read deciding run, and the release notes must say so.
 
@@ -104,6 +104,30 @@ Pin by content, as `tests/human-writing-contract.test.mjs` does:
 **Intake cases**
 - A first-person opinion brief with no position: the candidate asks one question.
 - The same brief with "Return only the post": the candidate writes a neutral piece without a stance.
+
+## Results so far
+
+All labels below are proxy labels from single-pass Opus agents given coded, arm-blind pieces, not the owner's marks. Generators were single-pass Sonnet runs with an isolated copy of the skill. The numbers are a development signal, not release evidence.
+
+**Phase 0 (v1.13.0 only).** 91 marks over 15 pieces. The moves the labels did not support were cut: case-first openings, full-size detail, objections, register moves and the intake question. The observed habits that recurred became the "Say it once, in the writer's voice" section (restating a fact in more abstract words, trailing "so" consequence clauses, announcing sentences, the source treated as a document, formula headlines) and three `style-audit` warnings (`trailing-so-clause`, `source-as-document`, `announcing-sentence`). The audit regexes were fitted on the same pieces, so their hit rate on those pieces is optimistic.
+
+**Phase B (24 pieces: baseline 9, noise pair 6, candidate 9; all nine briefs).**
+
+| Arm | Pieces | Marks per 100 words | Verdict "publish" |
+| --- | --- | --- | --- |
+| Baseline v1.13.0 | 9 | 2.16 | 0 of 9 |
+| Noise pair (v1.13.0 again, six target briefs) | 6 | 2.19 (baseline on the same six: 2.22) | 1 of 6 |
+| Candidate | 9 | 1.48 | 2 of 9 |
+
+On the six target briefs the candidate has 1.62 marks per 100 words against 2.22 for the baseline. The aggregate noise-pair difference is 0.03, so the first continue-criterion holds in aggregate. Per piece it does not: the noise pair moved single pieces by up to 2.2 marks per 100 words, and the candidate was better on three target briefs (repair-shop, clinic, bakery) and worse on three (kilnworks, library, three-limits), all inside that spread. Most of the gain comes from the longest piece, `repair-shop-article`.
+
+- **Dominant family untouched.** `restates-the-point` has 13 marks in the baseline and 13 in the candidate (10 in the noise pair), spread over five or six pieces in each arm. The say-it-once text did not reduce it. It did remove `source-as-document` (7 marks in baseline and noise, 0 in the candidate) and the announcing and explain-the-obvious families.
+- **New labels.** The only candidate-only label with more than one mark is `tidy-aphorism` (2 marks, one piece). No new label appears in two or more candidate pieces, so the second criterion holds.
+- **Negative controls** (ferry, payroll, venue): 3 candidate marks against 6 baseline marks, no new register-related label. The third criterion holds.
+- **Fidelity is not clean.** The candidate's ferry profile fails the hard scanner rule `banned-template:whether-you` ("whether you are leaving early or travelling in the evening"), which the labeler also marked as filler. v1.13.0 had 0 hard failures in 15 pieces; the candidate had 1 in 9. One instance does not make a pattern, but the "work supplied facts into the reader's situation" wording is a plausible cause. No invented numbers; the only new names reported by `fact-lock-diff` are headings and a weekday plural.
+- A first look at the candidate arm found three pieces under their word floor. They were files read before their generators had finished; with every generator complete all nine are in range. The guard sentence "A requested word range still binds" was added in response and is kept as a precaution, not as a measured fix.
+
+**Decision.** The second and third criteria hold, the first holds only in aggregate, and fidelity is not clean. This is not a pass. No further skill edits until the owner reads `.private/human-moves-phase-b/packet/` (nine candidate-versus-baseline cases; the key is in `sealed/`). Do not tune toward `restates-the-point` from these same labels without fresh briefs, because the next read would then measure fit to this data.
 
 ## Phase C: regression, then release only on request
 

@@ -75,6 +75,10 @@ The candidate must also show zero factual-fidelity hard-gate failures and no aut
 
 Reads are correlated within a reader and within a case, so the bounds are optimistic. Freeze the rule before the first deciding read.
 
+## Development use of nine briefs
+
+Nine of these twelve briefs were used to develop the v1.14 candidate rules: their v1.13.0 outputs were labeled sentence by sentence and the candidate was checked against the same briefs (see `docs/plans/human-moves-roadmap.md`). They are development cases from then on, not fresh evidence. A deciding run that claims to measure the candidate must use briefs the candidate was not developed on, or the three briefs that were never generated, plus new briefs written for the run.
+
 ## Secondary automated judge
 
 `judge-instructions.md` and `judge-schema.json` add `committed-emphasis` and `unsubstitutable-specificity`. A test checks that `scripts/blind-judge-prompt.mjs` builds a prompt from this manifest and that `validateAdjudicationRecords` accepts records scored on all twelve dimensions. The full ingest and custody pipeline has not been run on this set. Prefer a judge from a different model family than the generator.
