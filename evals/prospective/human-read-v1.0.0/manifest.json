@@ -31,7 +31,7 @@
       "file_pattern": "<controls-dir>/<case-id>.md"
     },
     "agora_generation": {
-      "baseline_source": "The released v1.12.0 skill, not a working tree with unreleased edits.",
+      "baseline_source": "The current released skill (v1.13.0 or later), with its version recorded in the run notes; never a working tree with unreleased edits.",
       "selection": "First generation per case; no regeneration or selection."
     },
     "reader_requirements": [

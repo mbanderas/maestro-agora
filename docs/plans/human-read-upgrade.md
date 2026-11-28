@@ -7,16 +7,16 @@ Goal: Agora copy should read as if a capable person wrote it for this reader. A 
 | Item | State |
 | --- | --- |
 | Phase 0 scaffold | Done on `feat/human-read-eval`: `evals/prospective/human-read-v1.0.0/` (12 briefs, protocol, judge files with two new dimensions), `scripts/human-read.mjs` and `scripts/human-read-stats.mjs` |
-| Phase 0 human controls and blind read | Waiting on the operator: 3-4 commissioned control writers, 2-3 readers, baseline generated from released v1.12.0 |
-| Phase 1a: no hyphen standing in for a dash | Written and tested; held on `feat/human-read-phase1` |
-| Phase 1b: limit placement | Written and tested; held on `feat/human-read-phase1` |
+| Phase 0 human controls and blind read | Waiting on the operator: 3-4 commissioned control writers, 2-3 readers, baseline generated from the current release (v1.13.0 or later) |
+| Phase 1a: no hyphen standing in for a dash | Released in v1.13.0 at the owner's explicit request, before blind-read evidence |
+| Phase 1b: limit placement | Released in v1.13.0 at the owner's explicit request, before blind-read evidence |
 | Phase 2 | Candidate wording below; not in `skills/` until a deciding run passes |
 | Phase 3 | Not started; depends on Phase 2 evidence |
 | Fact-lock tool | Done on `feat/human-read-eval`: `scripts/fact-lock-diff.mjs`, report-only, kept out of the npm and plugin payloads |
-| Release | Phase 1 changes files hashed in the owner-approved v1.12.0 distribution lock, so it ships only in a release the owner requests explicitly. It is evaluated together with Phase 2 in the deciding run. |
+| Release | v1.13.0 ships Phase 1, the evaluation set, and the tooling. Phase 1 has no blind-read evidence yet; the first baseline measures it as released. |
 
 Decisions taken after an independent consult:
-- **Split the work.** The evaluation tooling lands without touching locked files. Phase 1 waits on its own branch, so the baseline measures the released skill and CI stays green.
+- **Split the work.** The evaluation tooling lands without touching locked files. The consult recommended holding Phase 1 until a deciding run passed. The owner then requested an immediate release, so Phase 1 shipped in v1.13.0, and the first baseline measures the released skill with Phase 1 included.
 - **Neutral reader question.** Readers say which piece they would publish and why not the other one. The machine-written guess is a separate, optional question.
 - **Controls follow the format note.** They use straight quotes and no em dashes, because those are house rules, not the thing under test.
 - **The baseline makes no decision.** Deciding runs use fresh readers, at least 36 reads, and the rule in the evaluation README.
@@ -75,7 +75,7 @@ No skill change in this plan should ship on automated non-inferiority alone.
 
 Exit: a ranked list of observed tells. This list confirms, reorders or cancels the items below.
 
-### Phase 1: low-risk wording fixes (contract-tested; ships with Phase 2 after the deciding run)
+### Phase 1: low-risk wording fixes (contract-tested; released in v1.13.0)
 
 **1a. Remove the substitution tell the dash ban creates.**
 - `SKILL.md:14` offers "plain hyphen" as one replacement for U+2014. A spaced hyphen used as a dash (` - `) is a recognizable pattern in its own right, and so is a colon reveal on every beat.

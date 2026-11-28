@@ -10,9 +10,9 @@ import { createExternalFileManifest, computeExternalManifestRoot } from "./exter
 import { PLUGIN_FILES } from "./plugin-package.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const TITLE = "Improving human writing capabilities";
+const TITLE = "Human-read evaluation and dash and caveat fixes";
 const POLICY = "owner-approved-content-lock-v1";
-const CORE_SHA256 = "e9edf77aa4a8225b57ef834c086f1a478535fc975b9fecd04a15405229088074";
+const CORE_SHA256 = "316116b6fc32c3f83fdeee7e9aea0cc7696d987cc7601897e8097a6531ea544c";
 const METADATA = ["package.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json"];
 const TOOLS = [
   "scripts/distribution-release-check.mjs",

@@ -23,7 +23,7 @@ The set makes no authorship or detector claim. Its results cover these briefs an
 2. **Collect and screen the controls.** Save each one as `<controls-dir>/<case-id>.md`, outside this repository. Run `node scripts/fact-lock-diff.mjs <brief> <control>` on each and replace any control that invents facts. Otherwise the human side could win on vivid detail the brief never supplied.
 
 3. **Generate Agora output.**
-   - For the baseline, use the released v1.12.0 skill, for example a `git worktree` at tag `v1.12.0` or the published package. Do not use a working tree with unreleased edits.
+   - For the baseline, use the current released skill (v1.13.0 or later), for example a `git worktree` at its tag or the published package, and record the version. Do not use a working tree with unreleased edits.
    - Use one fresh context per case, pass only the prompt file, and keep the first generation without regenerating or picking.
    - Save each output as `<agora-dir>/<case-id>.md`, outside the repository.
 

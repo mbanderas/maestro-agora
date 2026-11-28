@@ -11,10 +11,10 @@ npm run plugin:check
 npm run plugin:pack
 ```
 
-`plugin:check` validates listing metadata and constructs the archive in memory without writing it. `plugin:pack` first runs the existing full release checks, then writes `dist/maestro-agora-1.12.0.zip` and prints its SHA-256. The packager refuses to replace an existing output. For another destination after a rebuild, run:
+`plugin:check` validates listing metadata and constructs the archive in memory without writing it. `plugin:pack` first runs the existing full release checks, then writes `dist/maestro-agora-1.13.0.zip` and prints its SHA-256. The packager refuses to replace an existing output. For another destination after a rebuild, run:
 
 ```sh
-npm run plugin:pack -- --output dist/maestro-agora-1.12.0-candidate.zip
+npm run plugin:pack -- --output dist/maestro-agora-1.13.0-candidate.zip
 ```
 
 The ZIP has one plugin root and an explicit file allowlist: `.codex-plugin/plugin.json`, `LICENSE`, `DISCLAIMER.md`, `PRIVACY.md`, `assets/icon.png`, all 19 released `skills/agora/` files, and the two `skills/agora-start/` onboarding files. It excludes repository history, research, evaluation records, private files, the npm installer, and development tools. The compatibility manifest is supported by the submission portal; a root portable manifest is not required for this existing format.
@@ -52,6 +52,6 @@ Repeat core writing in ChatGPT on the web and mobile where available. Verify tha
 4. Complete the applicable attestations and submit for review. Skills-only submissions do not need MCP credentials, MCP test cases, or a demo recording.
 5. After approval, select Publish plugin. Update this documentation with the actual listing link only after publication is confirmed.
 
-Metadata or skill updates require a new complete ZIP and version. The current package uses version 1.12.0, matching the npm release. Do not overwrite the existing npm release or retag it. Adding an MCP server to an already-created skills-only listing is currently unsupported, so reconsider that architecture before the initial submission if a hosted service is planned.
+Metadata or skill updates require a new complete ZIP and version. The current package uses version 1.13.0, matching the npm release. Do not overwrite the existing npm release or retag it. Adding an MCP server to an already-created skills-only listing is currently unsupported, so reconsider that architecture before the initial submission if a hosted service is planned.
 
 Requirements checked on October 12, 2026: [package format](https://developers.openai.com/plugins/build/plugins), [submission fields and publishing](https://developers.openai.com/plugins/deploy/submission), [archive errors](https://developers.openai.com/plugins/deploy/submission-errors), [plugin testing](https://developers.openai.com/plugins/deploy/connect-chatgpt), and [directory guidelines](https://developers.openai.com/plugins/plugin-guidelines). Account access, platform scans, installation behavior, and approval remain separate from repository checks.
