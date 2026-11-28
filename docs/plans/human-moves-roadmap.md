@@ -138,9 +138,22 @@ Run on the candidate skill at the same content as Phase B: the 24 `human-writing
 - **Judges:** 7 of 29 pieces fail at least one hard gate: `no-invention` on `ag-first-party-article`, `hw-clearline-spoken`, `hw-datumlane-product`, `hw-deploynote-sales-email`, `hw-lockriver-general-security`, `hw-orchardloop-case-study`; and `ready-copy-only`, `plain-register-containment` and `canonical-house-style` on `hw-ironmesh-infrastructure-product` (it leaks "makes no statement about whether either exists" and the audience line into the copy). The no-invention findings are inferred workflow or reasoning details the task did not supply, for example "going back through merged pull requests and copying titles into a draft".
 - **Derived figures:** the candidate added "a drop of 19 percentage points" (orchardloop) and "about 57 percent" (qualified-source-rewrite) where a v1.13.0 generation of the same case did not; both arms added "18% lower risk" on the clinical case.
 - **Author-sample fit** (three voice cases, blind pair judge): no copying or invented voice in either arm; one case better for the candidate, one better for v1.13.0, one tie. No regression shown at n=3.
-- **No baseline for the judged gates.** Only six v1.13.0 pieces were generated, so it is unknown how many of the 7 failures v1.13.0 would also have. A paired run of v1.13.0 over all 29 cases through the same judges would answer that.
+**Paired baseline (v1.13.0, same 29 cases, same judges, same packet format).**
 
-**Decision.** The release condition was zero hard-gate failures. It is not met (7 of 29 under a strict judge), so v1.14.0 is not cut. Possible cause, unproven: "work supplied facts into the reader's situation" invites inferred detail.
+| | Candidate | v1.13.0 |
+| --- | --- | --- |
+| Pieces failing at least one judged hard gate | 7 of 29 | 5 of 29 |
+| Failing in both arms | 3 | 3 |
+| Failing in one arm only | 4 | 2 |
+| `no-invention` failures | 6 | 2 |
+| `canonical-house-style` failures | 2 | 3 |
+| Scanner hard failures (`style-audit`) | 0 | 1 (`banned-vocabulary:unlock`, lockriver) |
+
+- **The zero-failure condition does not discriminate.** v1.13.0 also fails it under this judge (5 of 29, plus one scanner hard failure the judge did not flag), so "zero" was a bar that neither arm clears and the strict judge accounts for most failures. The 4-versus-2 split of one-arm failures is not a significant difference at n=29 with single-pass generation.
+- **The failure type shifted.** `no-invention` is 6 against 2, and the candidate's failures are inferred workflow or reasoning detail the task never supplied. v1.13.0's failures are mostly stock openers and notes about the copy itself. The count is too small to call, but it points the way the "work supplied facts into the reader's situation" wording would be expected to move things, and invention is the failure this product ranks highest.
+- Together with Phase B (marks per 100 words lower in aggregate but within noise per piece, the dominant `restates-the-point` family unchanged, one disqualified piece), the evidence that the candidate reads more human is weak, and the evidence that it invents more is suggestive.
+
+**Decision.** v1.14.0 is not cut. The zero-failure condition was not met, and the paired run shows that condition could not have separated the arms anyway. Options: drop or narrow the "work supplied facts into the reader's situation" sentence and rerun Phase B and C; take the owner read first; or release on explicit request with notes that blind superiority is not established, the human-read deciding run has not been done, and `no-invention` judged failures went from 2 to 6 of 29 in a single-pass development check.
 
 ## Phase C (plan): regression, then release only on request
 
