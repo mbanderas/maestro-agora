@@ -12,6 +12,8 @@ import {
   summarizeDomainQuality,
   validateAdjudicationRecords,
 } from "../scripts/blind-summary.mjs";
+// Human-read evaluation tooling tests run in this file's process.
+import "./human-read-eval.cases.mjs";
 
 const historical = JSON.parse(await readFile(new URL("../evals/blind/v1.5.0/manifest.json", import.meta.url), "utf8"));
 const historicalReleasePlan = JSON.parse(await readFile(new URL("../evals/releases/v1.5.0.gates.json", import.meta.url), "utf8"));
