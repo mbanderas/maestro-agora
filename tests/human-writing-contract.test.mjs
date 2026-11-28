@@ -168,7 +168,8 @@ test("the say-it-once section targets observed habits, stays scoped, and license
   assert.match(section, /do not refer to the source as "the account", "the notes", or "the brief"/);
   assert.match(section, /use "we" and "you" rather than a third-person report/);
   assert.match(section, /They never license an invented detail, opinion, or step/);
-  assert.ok(section.split(/\s+/).length <= 230);
+  assert.match(section, /A requested word range still binds: saying a fact once never takes the copy under its minimum/);
+  assert.ok(section.split(/\s+/).length <= 270);
   // Teaching examples must be newly written, not phrases from the evaluation briefs.
   const promptDir = join(ROOT, "evals", "prospective", "human-read-v1.0.0", "prompts");
   const prompts = (await Promise.all((await readdir(promptDir)).map((name) => readFile(join(promptDir, name), "utf8")))).join("\n");
