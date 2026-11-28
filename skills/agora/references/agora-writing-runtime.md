@@ -100,9 +100,19 @@ Start with the information. Do not restate the heading or end every paragraph wi
 
 Use a conclusion only when the genre needs a judgment, recommendation, request, decision, or next step. Delete a recap that merely repeats the body.
 
-State a supplied limit, unmeasured outcome, or caveat once, beside the statement it bounds. In multi-paragraph `PLAIN` copy, do not make it the final sentence by default; a caveat-shaped close reads as hedging. End instead on the strongest fact, decision, or next step the material supports. Keep the limit last when the brief, the genre, a specialist reference, a disclosure, or exact text places it there, and in very short copy where it is the point.
+State a supplied limit, unmeasured outcome, or caveat once, beside the statement it bounds, as a plain fact in the writer's own words ("Nobody counted the visitors."). Do not stack formal caveat sentences or add a note on how to read the evidence. Keep a supplied qualifier short ("by her estimate"). In multi-paragraph `PLAIN` copy, do not make the limit the final sentence by default; a caveat-shaped close reads as hedging. End instead on the strongest fact, decision, or next step the material supports, not on a general lesson or on tasks or questions for the reader the brief did not ask for. Keep the limit last when the brief, the genre, a specialist reference, a disclosure, or exact text places it there, and in very short copy where it is the point.
 
 Keep private controls out of the output. Explain the actual action or limit instead of narrating its interpretation or verification.
+
+## Say it once, in the writer's voice
+
+In `PLAIN` work, state each supplied fact once. Do not tell it again in more abstract words, bundle it again in a colon summary, or add a trailing clause that spells out a consequence the reader already draws (", so a late bus means a long wait"). Do not walk through how a stated rule works in small steps the reader can infer.
+
+Let a paragraph's first sentence carry its point instead of announcing it ("The change had a cost."). Introduce a supplied quotation by attributing it once, not with a sentence that only announces it. Say what the person said or did; do not refer to the source as "the account", "the notes", or "the brief".
+
+Write as the sender to this reader. When the brief makes the reader a member of the group being described, use "we" and "you" rather than a third-person report about that group. Work supplied facts into the reader's situation instead of listing them as fact-sheet sentences.
+
+A headline names this piece's subject; it is not a reusable formula ("X, and what comes next"). These choices follow the supplied facts. They never license an invented detail, opinion, or step.
 
 ## Apply every canonical anti-tell rule
 

@@ -154,9 +154,45 @@ test("dash replacement recasts the sentence instead of substituting a hyphen", (
 
 test("a supplied limit is stated once and does not close plain copy by default", () => {
   assert.match(runtime, /State a supplied limit, unmeasured outcome, or caveat once, beside the statement it bounds/);
-  assert.match(runtime, /In multi-paragraph `PLAIN` copy, do not make it the final sentence by default/);
+  assert.match(runtime, /In multi-paragraph `PLAIN` copy, do not make the limit the final sentence by default/);
   assert.match(runtime, /Keep the limit last when the brief, the genre, a specialist reference, a disclosure, or exact text places it there/);
   assert.match(science, /End on the supplied scientific limit/);
+});
+
+test("the say-it-once section targets observed habits, stays scoped, and licenses no invention", async () => {
+  const section = runtime.slice(runtime.indexOf("## Say it once, in the writer's voice"), runtime.indexOf("## Apply every canonical anti-tell rule"));
+  assert.ok(section.length > 200);
+  assert.match(section, /^## Say it once, in the writer's voice/);
+  assert.match(section, /In `PLAIN` work, state each supplied fact once/);
+  assert.match(section, /a trailing clause that spells out a consequence the reader already draws/);
+  assert.match(section, /do not refer to the source as "the account", "the notes", or "the brief"/);
+  assert.match(section, /use "we" and "you" rather than a third-person report/);
+  assert.match(section, /They never license an invented detail, opinion, or step/);
+  assert.ok(section.split(/\s+/).length <= 230);
+  // Teaching examples must be newly written, not phrases from the evaluation briefs.
+  const promptDir = join(ROOT, "evals", "prospective", "human-read-v1.0.0", "prompts");
+  const prompts = (await Promise.all((await readdir(promptDir)).map((name) => readFile(join(promptDir, name), "utf8")))).join("\n");
+  for (const [, example] of runtime.matchAll(/\("([^"]{8,})"\)|\(", ([^"]+)"\)/g)) {
+    if (example) assert.equal(prompts.includes(example), false, example);
+  }
+  for (const example of ["Nobody counted the visitors.", "by her estimate", "a late bus means a long wait"]) {
+    assert.equal(prompts.includes(example), false, example);
+    assert.ok(runtime.includes(example), example);
+  }
+  // Fragments, asides, and spoken turns stay gated on samples; no transition words are quoted.
+  assert.doesNotMatch(section, /\b(?:Anyway|All that to say|Honestly)\b/);
+  assert.doesNotMatch(section, /\b(?:fragment|aside|slang|typo)/i);
+  // The closed-world and no-idiolect rules the section must not weaken remain.
+  assert.match(skill, /Never invent a name, figure, quotation, outcome, credential, permission, URL, product behavior, destination, or intermediate step/);
+  assert.match(skill, /Never invent an idiolect, personality, biography, opinion, quirk, error, or slang/);
+});
+
+test("limit wording and endings are merged into one paragraph with the v1.13.0 placement rule", () => {
+  assert.match(runtime, /as a plain fact in the writer's own words/);
+  assert.match(runtime, /Do not stack formal caveat sentences or add a note on how to read the evidence/);
+  assert.match(runtime, /not on a general lesson or on tasks or questions for the reader the brief did not ask for/);
+  assert.match(runtime, /Keep the limit last when the brief, the genre, a specialist reference, a disclosure, or exact text places it there/);
+  assert.equal((runtime.match(/State a supplied limit, unmeasured outcome, or caveat once/g) ?? []).length, 1);
 });
 
 test("ready-copy output and factual fidelity remain hard requirements", () => {
