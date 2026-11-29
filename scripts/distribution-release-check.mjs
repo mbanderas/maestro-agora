@@ -10,7 +10,7 @@ import { createExternalFileManifest, computeExternalManifestRoot } from "./exter
 import { PLUGIN_FILES } from "./plugin-package.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const TITLE = "Human-read evaluation and dash and caveat fixes";
+const TITLE = "Style audit habit warnings and human-read mark tally";
 const POLICY = "owner-approved-content-lock-v1";
 const CORE_SHA256 = "316116b6fc32c3f83fdeee7e9aea0cc7696d987cc7601897e8097a6531ea544c";
 const METADATA = ["package.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json"];

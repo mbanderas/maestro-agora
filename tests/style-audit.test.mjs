@@ -83,6 +83,39 @@ test("hyphens standing in for a dash warn without flagging ordinary hyphen use",
   assert.equal(clean.findings.some((item) => item.rule === "spaced-hyphen-dash"), false);
 });
 
+test("habit warnings flag trailing so-clauses, source-as-document, and announcing sentences", () => {
+  const flagged = auditText([
+    "The bus was late, so a missed connection means a long wait.",
+    "The account gives the order of events, and nothing is in the account about revenue.",
+    "I am writing with a short summary of the summer.",
+    "Here is what changed in May.",
+    "That is the sequence: the rule changed in May.",
+  ].join("\n"));
+  for (const rule of ["trailing-so-clause", "source-as-document", "announcing-sentence"]) {
+    const hits = flagged.findings.filter((item) => item.rule === rule);
+    assert.ok(hits.length > 0, rule);
+    assert.ok(hits.every((item) => item.severity === "warning"), rule);
+  }
+  assert.equal(flagged.findings.filter((item) => item.rule === "announcing-sentence").length, 3);
+  assert.equal(flagged.pass, true);
+
+  const clean = auditText([
+    "We left early so that we could park.",
+    "So we left. A day holds only so many blocks.",
+    "Open the bank account before Friday.",
+    "Here are the dates for the spring term.",
+    "Leon's shop took repairs without appointments for six years.",
+  ].join("\n"));
+  for (const rule of ["trailing-so-clause", "source-as-document", "announcing-sentence"]) {
+    assert.equal(clean.findings.some((item) => item.rule === rule), false, rule);
+  }
+
+  const technical = auditText("The lock is held, so the route returns HTTP 409.", { register: "technical" });
+  assert.equal(technical.findings.some((item) => item.rule === "trailing-so-clause"), false);
+  const quoted = auditText("> The lock is held, so wait.\n\n`a, so b`");
+  assert.equal(quoted.findings.some((item) => item.rule === "trailing-so-clause"), false);
+});
+
 test("CLI emits JSON and human reports without rewriting", async () => {
   const root = await mkdtemp(join(tmpdir(), "agora-style-audit-"));
   try {

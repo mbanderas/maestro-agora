@@ -98,7 +98,7 @@ The npm installer provides the broadest host coverage. Native plugin commands us
 
 Agora also has a skills-only package for submission to the public ChatGPT and Codex Plugins Directory. This repository does not yet claim an approved public listing. The package includes the released writing skill, its references and optional audit scripts, and a short onboarding skill that explains available tools. Core writing needs no external account or server.
 
-Maintainers can run `npm run plugin:pack` to validate the release and build `dist/maestro-agora-1.13.0.zip`. See [ChatGPT plugin submission](docs/chatgpt-plugin.md) for package contents, environment limits, testing, and publishing steps.
+Maintainers can run `npm run plugin:pack` to validate the release and build `dist/maestro-agora-1.14.0.zip`. See [ChatGPT plugin submission](docs/chatgpt-plugin.md) for package contents, environment limits, testing, and publishing steps.
 
 ## Quick start
 
@@ -419,7 +419,7 @@ The public repository and npm package must not contain raw or corrected transcri
 
 `npm run check` runs validation, deterministic tests, the exact package allowlist, and release hygiene. `npm run release:check` also verifies the versioned distribution approval and the complete approved payload. `npm pack` and `npm publish` invoke it through `prepack` and `prepublishOnly`.
 
-For v1.13.0, `evals/releases/v1.13.0.distribution.json` records owner authorization and exact approved content hashes. Earlier distribution records stay in place as history. Missing approval, version mismatches, omitted or changed payload files, and unsupported release policies block publication. Distribution approval does not certify behavioral superiority.
+For v1.14.0, `evals/releases/v1.14.0.distribution.json` records owner authorization and exact approved content hashes. Earlier distribution records stay in place as history. Missing approval, version mismatches, omitted or changed payload files, and unsupported release policies block publication. Distribution approval does not certify behavioral superiority.
 
 `evals/releases/current.json` retains the historical v1.11.0 blind-evaluation contract. Its verifier remains available through `npm run eval:release` at the matching historical checkout; it is not reused as certification of a later release. Historical records and their locks remain unchanged. Live generation does not run inside unit tests.
 
@@ -445,6 +445,7 @@ The mandatory release gate checks skill structure, routing contracts, factual an
 
 | Version | What changed |
 |---|---|
+| 1.14.0 | The style audit adds three advisory warnings for plain copy: a trailing "so" clause that restates a consequence, a source referred to as a document ("the account says"), and an announcing sentence ("Here is what changed"). Adds a mark-tally tool for blind sentence labels. The writing instructions are unchanged from 1.13.0. Two measured rounds of a say-it-once rule showed no benefit and more invented detail, so it is not included; blind superiority is not established. |
 | 1.13.0 | Agora recasts a sentence instead of swapping a spaced or double hyphen in for a dash, and the style audit warns on that swap. A supplied limit is stated once beside what it bounds and no longer closes plain copy by default. Adds the human-read evaluation set and tooling for blind reads against human-written controls, plus a report-only fact-lock diff for maintainers. |
 | 1.12.0 | Improving human writing capabilities. |
 | 1.11.0 | Improved Human Writing Layer: articles use supplied first-party material in planning, outlining, drafting, and revision; plain-language passes remove internal review vocabulary from ordinary copy while preserving the user's facts, structure, and voice. |

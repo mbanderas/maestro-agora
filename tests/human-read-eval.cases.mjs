@@ -10,6 +10,7 @@ import { validateAdjudicationRecords } from "../scripts/blind-summary.mjs";
 import { diffFacts } from "../scripts/fact-lock-diff.mjs";
 import { buildPacket, exportBriefs, formatDifferences, isInside, planPacket, readerBrief, readerOrder, straightenQuotes } from "../scripts/human-read.mjs";
 import { confirmedTags, summarizeReads, upperBound } from "../scripts/human-read-stats.mjs";
+import { tallyMarks } from "../scripts/mark-tally.mjs";
 import { auditText } from "../scripts/style-audit-core.mjs";
 
 // Registered through tests/blind-summary.test.mjs so the locked package.json
@@ -178,6 +179,40 @@ test("fact-lock diff stays quiet on a faithful draft of a real brief", async () 
   const report = diffFacts(brief, draft);
   assert.deepEqual(report.new_in_draft, { numbers: [], names: [] });
   assert.equal(report.review_needed, false);
+});
+
+test("mark tally reports marks per 100 words by piece and arm, checks quotes, and counts labels", () => {
+  const key = { pieces: [
+    { code: "P01", arm: "b", id: "x", words: 100 },
+    { code: "P02", arm: "n", id: "x", words: 50 },
+    { code: "P03", arm: "b", id: "y", words: 200 },
+  ] };
+  const pieces = {
+    P01: "The bus was late, so a miss means a wait. We went home.",
+    P02: "The bus was late. We went home.",
+    P03: "Here is what changed. Nothing else did.",
+  };
+  const marks = [
+    { piece: "P01", verdict: "do_not_publish", marks: [
+      { quote: "so a miss means a wait", label: "Obvious so tail" },
+      { quote: "so a miss means a wait", label: "duplicate quote is ignored" },
+      { quote: "text that is not in the piece", label: "invented quote" },
+    ] },
+    { piece: "P02", verdict: "publish", marks: [{ quote: "We went home.", label: "obvious so tail" }] },
+    { piece: "P09", marks: [] },
+  ];
+  const report = tallyMarks({ key, marks, pieces });
+  const byCode = Object.fromEntries(report.per_piece.map((piece) => [piece.code, piece]));
+  assert.equal(byCode.P01.marks, 1);
+  assert.equal(byCode.P01.marks_per_100_words, 1);
+  assert.equal(byCode.P02.marks_per_100_words, 2);
+  assert.equal(report.arms.b.pieces, 1);
+  assert.equal(report.arms.n.marks, 1);
+  assert.equal(report.arms.n.publish, 1);
+  assert.deepEqual(report.labels[0], { label: "obvious so tail", pieces: 2, briefs: 1, arms: { b: 1, n: 1 } });
+  assert.ok(report.problems.some((problem) => /quote not found in piece/.test(problem)));
+  assert.ok(report.problems.some((problem) => /unknown piece code: P09/.test(problem)));
+  assert.ok(report.problems.some((problem) => /P03: no marks file/.test(problem)));
 });
 
 test("reader briefs drop the skill invocation and keep the task", () => {

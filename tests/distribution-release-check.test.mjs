@@ -15,7 +15,7 @@ import { computeExternalManifestRoot, createExternalFileManifest } from "../scri
 import { PLUGIN_FILES } from "../scripts/plugin-package.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const VERSION = "1.13.0";
+const VERSION = "1.14.0";
 const RECORD = `evals/releases/v${VERSION}.distribution.json`;
 const CORE_SHA256 = "316116b6fc32c3f83fdeee7e9aea0cc7696d987cc7601897e8097a6531ea544c";
 const APPROVAL = {
@@ -76,7 +76,7 @@ test("an explicitly approved manifest validates and binds both payloads and the 
   assert.deepEqual(await verifyDistributionRelease(root, options), []);
   assert.equal(manifest.schema_version, 1);
   assert.equal(manifest.version, VERSION);
-  assert.equal(manifest.title, "Human-read evaluation and dash and caveat fixes");
+  assert.equal(manifest.title, "Style audit habit warnings and human-read mark tally");
   assert.equal(manifest.policy, "owner-approved-content-lock-v1");
   assert.equal(manifest.blind_superiority, "not-established");
   assert.deepEqual(manifest.approval, APPROVAL);
@@ -264,9 +264,9 @@ test("package version must be semantic and selects its own versioned record", as
     assert.match((await verifyDistributionRelease(root, options)).join("\n"), /semantic version/);
   }
   for (const path of ["package.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json"]) {
-    await putJson(root, path, { version: "1.14.0" });
+    await putJson(root, path, { version: "1.15.0" });
   }
-  assert.match((await verifyDistributionRelease(root, options)).join("\n"), /v1\.14\.0\.distribution\.json/);
+  assert.match((await verifyDistributionRelease(root, options)).join("\n"), /v1\.15\.0\.distribution\.json/);
 });
 
 test("successful and failed verification do not mutate any files", async (t) => {
