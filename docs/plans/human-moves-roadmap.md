@@ -1,6 +1,6 @@
 # Roadmap: moves that make writing read as a person's
 
-Status: Phase 0, Phase A and a proxy-labelled Phase B have been run on branch `feat/human-moves` (local, unreleased). See [Results so far](#results-so-far). The owner read in Phase B step 2 has not happened yet. Nothing here has shipped.
+Status: closed without shipping the writing-instruction changes. Phase 0, Phase A, a proxy-labelled Phase B, Phase C and a second narrowed round were run; see [Results so far](#results-so-far) and [Round 2](#round-2-narrowed-candidate-reader-situation-and-word-floor-sentences-removed). The "Say it once, in the writer's voice" section and the limit-paragraph rewording are not in any release (the candidate text is in git history at `63ca22c`). Release v1.14.0 ships only the three advisory `style-audit` warnings and the `mark-tally` tool, with the skill's writing instructions unchanged from v1.13.0. The owner read in Phase B step 2 has not happened. The sections below are the plan as written, kept as a record.
 
 This roadmap supersedes Phase 2 of [human-read-upgrade.md](human-read-upgrade.md). It keeps that phase's ideas on weight, explaining the obvious and triads, and adds the moves below. Like that plan, nothing here ships on automated evidence alone. If the owner releases after Phase B, that release ships before the human-read deciding run, and the release notes must say so.
 
