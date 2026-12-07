@@ -8,31 +8,11 @@ import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { verifyEvalLocks } from "./eval-locks.mjs";
 import { validatePluginManifest } from "./plugin-package.mjs";
+import { compareAscii, SEMVER_PATTERN, SKILL_FILES } from "./release-manifest.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SKILL_NAME = "agora";
 const SKILL_ROOT = join(ROOT, "skills", SKILL_NAME);
-const REQUIRED_SKILL_FILES = [
-  "SKILL.md",
-  "agents/openai.yaml",
-  "references/agora-article-examples.md",
-  "references/agora-article-runtime.md",
-  "references/agora-case-studies.md",
-  "references/agora-case-study-runtime.md",
-  "references/agora-conversion.md",
-  "references/agora-conversion-runtime.md",
-  "references/agora-craft.md",
-  "references/agora-invest.md",
-  "references/agora-marketing.md",
-  "references/agora-marketing-runtime.md",
-  "references/agora-publication.md",
-  "references/agora-science.md",
-  "references/agora-voice.md",
-  "references/agora-writing-runtime.md",
-  "references/human-voice-editing-reference.md",
-  "scripts/publication-audit.mjs",
-  "scripts/article-typography-check.mjs",
-].sort((a, b) => a.localeCompare(b));
 const errors = [];
 
 function check(condition, message) {
@@ -129,10 +109,10 @@ async function pngDimensions(file) {
 async function main() {
   errors.push(...await verifyEvalLocks(ROOT));
 
-  const skillFiles = await listFiles(SKILL_ROOT);
+  const skillFiles = (await listFiles(SKILL_ROOT)).sort(compareAscii);
   check(
-    JSON.stringify(skillFiles) === JSON.stringify(REQUIRED_SKILL_FILES),
-    `skill folder must contain only ${REQUIRED_SKILL_FILES.join(", ")}; found ${skillFiles.join(", ")}`,
+    JSON.stringify(skillFiles) === JSON.stringify(SKILL_FILES),
+    `skill folder must contain only ${SKILL_FILES.join(", ")}; found ${skillFiles.join(", ")}`,
   );
 
   const skillPath = join(SKILL_ROOT, "SKILL.md");
@@ -145,14 +125,20 @@ async function main() {
   const publicationPath = join(SKILL_ROOT, "references", "agora-publication.md");
   const voicePath = join(SKILL_ROOT, "references", "agora-voice.md");
   const writingRuntimePath = join(SKILL_ROOT, "references", "agora-writing-runtime.md");
+  const humanVoiceRuntimePath = join(SKILL_ROOT, "references", "agora-human-voice-runtime.md");
   const articleRuntimePath = join(SKILL_ROOT, "references", "agora-article-runtime.md");
   const articleExamplesPath = join(SKILL_ROOT, "references", "agora-article-examples.md");
+  const craftRuntimePath = join(SKILL_ROOT, "references", "agora-craft-runtime.md");
+  const discoverabilityRuntimePath = join(SKILL_ROOT, "references", "agora-discoverability-runtime.md");
+  const legalRuntimePath = join(SKILL_ROOT, "references", "agora-legal-runtime.md");
+  const financialRuntimePath = join(SKILL_ROOT, "references", "agora-financial-runtime.md");
+  const scienceRuntimePath = join(SKILL_ROOT, "references", "agora-science-runtime.md");
   const marketingRuntimePath = join(SKILL_ROOT, "references", "agora-marketing-runtime.md");
   const conversionRuntimePath = join(SKILL_ROOT, "references", "agora-conversion-runtime.md");
   const caseRuntimePath = join(SKILL_ROOT, "references", "agora-case-study-runtime.md");
   const antiAiPath = join(SKILL_ROOT, "references", "human-voice-editing-reference.md");
   const openaiPath = join(SKILL_ROOT, "agents", "openai.yaml");
-  const [skill, reference, conversion, craft, invest, science, caseStudy, publication, voice, writingRuntime, articleRuntime, articleExamples, marketingRuntime, conversionRuntime, caseRuntime, antiAi, openaiYaml] = await Promise.all([
+  const [skill, reference, conversion, craft, invest, science, caseStudy, publication, voice, writingRuntime, humanVoiceRuntime, articleRuntime, articleExamples, craftRuntime, discoverabilityRuntime, legalRuntime, financialRuntime, scienceRuntime, marketingRuntime, conversionRuntime, caseRuntime, antiAi, openaiYaml] = await Promise.all([
     readFile(skillPath, "utf8"),
     readFile(referencePath, "utf8"),
     readFile(conversionPath, "utf8"),
@@ -163,8 +149,14 @@ async function main() {
     readFile(publicationPath, "utf8"),
     readFile(voicePath, "utf8"),
     readFile(writingRuntimePath, "utf8"),
+    readFile(humanVoiceRuntimePath, "utf8"),
     readFile(articleRuntimePath, "utf8"),
     readFile(articleExamplesPath, "utf8"),
+    readFile(craftRuntimePath, "utf8"),
+    readFile(discoverabilityRuntimePath, "utf8"),
+    readFile(legalRuntimePath, "utf8"),
+    readFile(financialRuntimePath, "utf8"),
+    readFile(scienceRuntimePath, "utf8"),
     readFile(marketingRuntimePath, "utf8"),
     readFile(conversionRuntimePath, "utf8"),
     readFile(caseRuntimePath, "utf8"),
@@ -172,26 +164,9 @@ async function main() {
     readFile(openaiPath, "utf8"),
   ]);
 
-  for (const [file, content] of [
-    ["skills/agora/SKILL.md", skill],
-    ["skills/agora/references/agora-marketing.md", reference],
-    ["skills/agora/references/agora-conversion.md", conversion],
-    ["skills/agora/references/agora-craft.md", craft],
-    ["skills/agora/references/agora-invest.md", invest],
-    ["skills/agora/references/agora-science.md", science],
-    ["skills/agora/references/agora-case-studies.md", caseStudy],
-    ["skills/agora/references/agora-publication.md", publication],
-    ["skills/agora/references/agora-voice.md", voice],
-    ["skills/agora/references/agora-writing-runtime.md", writingRuntime],
-    ["skills/agora/references/agora-article-runtime.md", articleRuntime],
-    ["skills/agora/references/agora-article-examples.md", articleExamples],
-    ["skills/agora/references/agora-marketing-runtime.md", marketingRuntime],
-    ["skills/agora/references/agora-conversion-runtime.md", conversionRuntime],
-    ["skills/agora/references/agora-case-study-runtime.md", caseRuntime],
-    ["skills/agora/references/human-voice-editing-reference.md", antiAi],
-    ["skills/agora/agents/openai.yaml", openaiYaml],
-  ]) {
-    check(!content.includes("\r\n"), `${file} must use LF line endings`);
+  for (const file of SKILL_FILES) {
+    const content = await readFile(join(SKILL_ROOT, file), "utf8");
+    check(!content.includes("\r\n"), `skills/agora/${file} must use LF line endings`);
   }
 
   const frontmatter = parseFrontmatter(skill);
@@ -228,7 +203,13 @@ async function main() {
     "scan the complete response character by character for U+2014",
     "return only when the count is zero",
     "[references/agora-writing-runtime.md](references/agora-writing-runtime.md)",
+    "[references/agora-human-voice-runtime.md](references/agora-human-voice-runtime.md)",
     "[references/agora-article-runtime.md](references/agora-article-runtime.md)",
+    "[references/agora-craft-runtime.md](references/agora-craft-runtime.md)",
+    "[references/agora-discoverability-runtime.md](references/agora-discoverability-runtime.md)",
+    "[references/agora-legal-runtime.md](references/agora-legal-runtime.md)",
+    "[references/agora-financial-runtime.md](references/agora-financial-runtime.md)",
+    "[references/agora-science-runtime.md](references/agora-science-runtime.md)",
     "[references/agora-marketing-runtime.md](references/agora-marketing-runtime.md)",
     "[references/agora-conversion-runtime.md](references/agora-conversion-runtime.md)",
     "[references/agora-case-study-runtime.md](references/agora-case-study-runtime.md)",
@@ -245,7 +226,8 @@ async function main() {
     "Use the shipped `scripts/publication-audit.mjs`",
     "Never improvise a cleaner, strip Unicode by category, remove metadata, rewrite text to evade detection",
     "Select register and voice before planning",
-    "`PLAIN` is the default",
+    "`PLAIN`",
+    "`FINANCIAL`",
     "Topic alone never selects a specialized register",
     "`SCIENCE`, `TECHNICAL`, `CASE_STUDY`, and `VOICE` are modifiers, not primary jobs",
     "Profiles live at `~/.agora/voices/`, outside the replaceable skill directory",
@@ -599,12 +581,16 @@ async function main() {
     readFile(join(ROOT, ".github", "workflows", "publish.yml"), "utf8"),
   ]);
   check(packageJson.name === "@maestroagora/agora", "package name must match the public package");
-  check(packageJson.version === "1.14.0", "package version must be 1.14.0");
+  check(
+    typeof packageJson.version === "string" && SEMVER_PATTERN.test(packageJson.version),
+    `package version must be a semantic version; found ${String(packageJson.version)}`,
+  );
   check(packageJson.bin?.agora === "scripts/install.mjs", "package must expose the agora bin");
   check(packageJson.bin?.["agora-voice"] === "scripts/voice-measure.mjs", "package must expose the agora-voice bin");
   check(packageJson.bin?.["agora-publication-audit"] === "skills/agora/scripts/publication-audit.mjs", "package must expose the publication audit bin");
   check(packageJson.bin?.["agora-style-audit"] === "scripts/style-audit.mjs", "package must expose the style audit bin");
-  for (const shipped of ["scripts/voice-measure.mjs", "scripts/voice", "scripts/style-audit.mjs", "scripts/style-audit-core.mjs", "scripts/task-voice-sketch.mjs"]) {
+  check(packageJson.bin?.["agora-discoverability-audit"] === "scripts/discoverability-audit.mjs", "package must expose the discoverability audit bin");
+  for (const shipped of ["scripts/voice-measure.mjs", "scripts/voice", "scripts/style-audit.mjs", "scripts/style-audit-core.mjs", "scripts/discoverability-audit.mjs", "scripts/task-voice-sketch.mjs"]) {
     check(packageJson.files?.includes(shipped), `package files must ship ${shipped}`);
   }
   check(
@@ -615,9 +601,24 @@ async function main() {
     (packageJson.scripts?.test || "").includes("tests/publication-audit.test.mjs"),
     "npm test must run the publication audit suite",
   );
-  for (const suite of ["tests/human-writing-contract.test.mjs", "tests/style-audit.test.mjs", "tests/task-voice-sketch.test.mjs", "tests/release-contract.test.mjs"]) {
+  for (const suite of [
+    "tests/human-writing-contract.test.mjs",
+    "tests/style-audit.test.mjs",
+    "tests/task-voice-sketch.test.mjs",
+    "tests/release-contract.test.mjs",
+    "tests/distribution-release-check.test.mjs",
+    "tests/release-bump.test.mjs",
+  ]) {
     check((packageJson.scripts?.test || "").includes(suite), `npm test must run ${suite}`);
   }
+  check(
+    packageJson.scripts?.["release:bump"] === "node scripts/release-bump.mjs",
+    "release:bump must run scripts/release-bump.mjs",
+  );
+  check(
+    (packageJson.scripts?.["test:archive"] || "").includes("tests/release-evidence-check.test.mjs"),
+    "test:archive must retain the historical release evidence suite",
+  );
   check(
     packageJson.scripts?.["eval:release"] === "node scripts/release-evidence-check.mjs",
     "eval:release must retain the historical evidence verifier",
@@ -718,24 +719,7 @@ async function main() {
     ".claude-plugin/marketplace.json",
     ".claude-plugin/plugin.json",
     ".codex-plugin/plugin.json",
-    "skills/agora/SKILL.md",
-    "skills/agora/references/agora-article-runtime.md",
-    "skills/agora/references/agora-article-examples.md",
-    "skills/agora/references/agora-marketing.md",
-    "skills/agora/references/agora-conversion.md",
-    "skills/agora/references/agora-craft.md",
-    "skills/agora/references/agora-invest.md",
-    "skills/agora/references/agora-writing-runtime.md",
-    "skills/agora/references/agora-marketing-runtime.md",
-    "skills/agora/references/agora-conversion-runtime.md",
-    "skills/agora/references/agora-case-study-runtime.md",
-    "skills/agora/references/human-voice-editing-reference.md",
-    "skills/agora/references/agora-publication.md",
-    "skills/agora/references/agora-science.md",
-    "skills/agora/references/agora-case-studies.md",
-    "skills/agora/references/agora-voice.md",
-    "skills/agora/scripts/publication-audit.mjs",
-    "skills/agora/scripts/article-typography-check.mjs",
+    ...SKILL_FILES.map((entry) => `skills/agora/${entry}`),
   ]) {
     const content = await readFile(join(ROOT, file), "utf8");
     check(!/[\u2014\u2018\u2019\u201c\u201d]/.test(content), `${file} contains banned typography`);

@@ -2,13 +2,15 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const INSTALLER = join(ROOT, "scripts", "install.mjs");
 const SOURCE_ROOT = join(ROOT, "skills", "agora");
+const execFileAsync = promisify(execFile);
 
 async function listFiles(root, base = root) {
   const { readdir } = await import("node:fs/promises");
@@ -71,13 +73,14 @@ test("native project targets use each host's documented directory", async () => 
     gemini: [".gemini", "skills"],
     windsurf: [".windsurf", "skills"],
   };
-  for (const [target, path] of Object.entries(expected)) {
-    await withTemp(async (project) => {
-      const result = run(["--target", target, "--scope", "project", "--project", project]);
-      assert.equal(result.status, 0, `${target}: ${result.stderr}`);
-      await assertInstalled(join(project, ...path, "agora"));
+  await Promise.all(Object.entries(expected).map(([target, path]) => withTemp(async (project) => {
+    await execFileAsync(process.execPath, [INSTALLER, "--target", target, "--scope", "project", "--project", project], {
+      cwd: ROOT,
+      encoding: "utf8",
+      windowsHide: true,
     });
-  }
+    await assertInstalled(join(project, ...path, "agora"));
+  })));
 });
 
 test("a different existing copy requires --force", async () => {

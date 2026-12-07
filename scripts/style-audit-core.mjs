@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { GENERIC_AI_VOCABULARY } from "./voice/lexicon.mjs";
 import { segmentParagraphs, segmentSentences, tokenize } from "./voice/pipeline.mjs";
 
-export const REGISTERS = new Set(["plain", "technical", "scientific", "legal", "audit"]);
+export const REGISTERS = new Set(["plain", "technical", "scientific", "legal", "financial", "audit"]);
 
 export const CANONICAL_CONNECTIVES = [
   "moreover",
@@ -21,6 +21,44 @@ export const CANONICAL_CONNECTIVES = [
   "on the other hand",
   "on one hand",
 ];
+
+// Registers where formal transitions are legitimate per human-voice-editing-reference.md.
+export const FORMAL_CONNECTIVE_REGISTERS = new Set(["legal", "scientific", "financial", "audit"]);
+
+// Domain terms of art that appear on the plain-prose vocabulary ban list but are
+// load-bearing in specialist registers. In plain register every canonical item stays HARD.
+export const REGISTER_ADVISORY_VOCABULARY = {
+  scientific: new Set(["significant", "robust", "essential", "comprehensive", "notable", "drive", "rich", "optimize", "harness"]),
+  financial: new Set(["leverage", "comprehensive", "significant", "robust", "essential", "notable", "drive", "optimize"]),
+  legal: new Set(["essential", "significant", "comprehensive", "notable", "robust", "facilitate"]),
+  technical: new Set(["robust", "optimize", "drive", "navigate", "harness", "craft", "essential", "comprehensive", "significant", "ecosystem", "backbone", "frontier", "rich"]),
+  audit: new Set(["significant", "comprehensive", "robust", "essential", "notable", "leverage"]),
+};
+
+// Exact multi-word domain collocations exempt from vocabulary warnings in their specialist register.
+export const REGISTER_EXEMPT_COLLOCATIONS = {
+  scientific: [
+    /\bstatistically\s+significant\b/giu,
+    /\brobust(?:ness)?\s+(?:standard\s+errors?|checks?|tests?|estimates?)\b/giu,
+    /\bessential\s+(?:amino\s+acids?|genes?|nutrients?|fatty\s+acids?)\b/giu,
+  ],
+  financial: [
+    /\b(?:financial|operating|debt|balance-sheet)\s+leverage\b/giu,
+    /\b(?:other\s+)?comprehensive\s+income\b/giu,
+    /\bsignificant\s+(?:accounting\s+policies|influence)\b/giu,
+  ],
+  legal: [
+    /\bessential\s+(?:terms?|elements?|breach)\b/giu,
+    /\bsignificant\s+(?:prejudice|harm|breach)\b/giu,
+  ],
+  technical: [
+    /\btest\s+harness\b/giu,
+    /\b(?:hard|solid-state|flash|disk|storage)\s+drive\b/giu,
+  ],
+  audit: [
+    /\bsignificant\s+(?:deficiency|deficiencies|finding|findings|risk)\b/giu,
+  ],
+};
 
 export const CANONICAL_TEMPLATE_PATTERNS = [
   ["important-note", /\bit(?:'s| is) important to note that\b/giu],
@@ -87,6 +125,18 @@ export const FALSE_REFRAMES = [
   /\bthe question is not whether\b[^.!?\n]{1,160}\bbut how\b/giu,
 ];
 
+// 2025-2026 structural and modern-model advisory patterns.
+export const EVOLVED_NEGATIVE_PARALLELISM = [
+  /\bis no longer\b[^.!?\n]{1,120}[.!?]\s*(?:it is|it's)\b/giu,
+  /\bit(?:'s| is) not about\b[^.!?\n]{1,120}[.!?;,]\s*(?:it(?:'s| is) about)\b/giu,
+  /\bit isn't\b[^.!?\n]{1,100}[.!?;,]\s*it's\b/giu,
+  /\bless\s+[\p{L}-]+(?:\s+[\p{L}-]+){0,3},\s+more\s+[\p{L}-]+/giu,
+  /\bno\s+[\p{L}-]+(?:\s+[\p{L}-]+){0,2}\.\s+no\s+[\p{L}-]+(?:\s+[\p{L}-]+){0,2}\.\s+just\b/giu,
+];
+export const EPISTEMIC_CRUTCH = /\b(?:here(?:'s| is) the catch|the catch\?|the truth is|the reality is|turns out|let(?:'s| us) unpack|let(?:'s| us) break down|worth pausing on|fast-forward to)\b|\bquietly\b/giu;
+export const TEASER_SIGNPOST = /^(?:The (?:change|shift|rule|trade|tradeoff|decision) (?:had a cost|is easy to state|is worth looking at)|It is still fair to ask\b)/gimu;
+export const ANNOUNCED_QUOTE_LEAD_IN = /\bputs? (?:it|the lesson|the difference) this way\s*[:.]/giu;
+
 export const QUESTION_FRAGMENT_THEATER = /\b(?:the result|the answer|the problem|the difference|the bottom line)\?/giu;
 export const CONVERSATIONAL_THEATER = /\b(?:here is the thing|let us be honest|think about it|imagine this|picture this|you know the feeling|the bottom line is)\b/giu;
 export const CORPORATE_HELPERS = /\b(?:provides the ability to|is designed to enable|helps to facilitate|allows users to|offers a way to|serves to|works to|aims to|seeks to|has the potential to)\b/giu;
@@ -133,12 +183,29 @@ export function maskExactText(text, exactTextRanges = []) {
     /~~~[\s\S]*?~~~/g,
     /`[^`\n]+`/g,
     /^\s*>.*$/gm,
+    // Mask Markdown link target URLs so file paths like (agora-craft.md) do not trip lexical rules.
+    /(?<=\]\()[^)\s]+(?=\))/g,
+    // Mask Markdown tables so pipe rows do not concatenate into pseudo-sentences or dash false positives.
+    /^\s*\|[^\n]*\|\s*$/gm,
     new RegExp(`${escapeRegExp(EXACT_START)}[\\s\\S]*?${escapeRegExp(EXACT_END)}`, "g"),
   ];
   for (const pattern of patterns) {
     for (const match of text.matchAll(pattern)) maskRange(characters, match.index, match.index + match[0].length);
   }
   for (const rangeValue of exactTextRanges) maskRange(characters, rangeValue.start, rangeValue.end);
+  return characters.join("");
+}
+
+function maskRegisterCollocations(masked, register) {
+  const patterns = REGISTER_EXEMPT_COLLOCATIONS[register];
+  if (!patterns?.length) return masked;
+  const characters = [...masked];
+  for (const pattern of patterns) {
+    pattern.lastIndex = 0;
+    for (const match of masked.matchAll(pattern)) {
+      maskRange(characters, match.index, match.index + match[0].length);
+    }
+  }
   return characters.join("");
 }
 
@@ -171,16 +238,19 @@ const sentenceEntries = (text) => {
   return entries;
 };
 
-const sentenceWarnings = (text, masked, findings) => {
+const sentenceWarnings = (text, masked, register, findings) => {
   const entries = sentenceEntries(masked);
   const joinWords = new Set(["and", "but", "or", "because", "although", "while", "whereas", "which", "that", "whereby", "if", "when", "since"]);
   const prepositions = new Set(["of", "for", "with", "in", "through"]);
   const nounSuffix = /(?:tion|sion|ment|ness|ity|ance|ence|al|ure|ism|ship)$/u;
+  const wordLimit = register === "legal" ? 50 : 28;
+  const joinLimit = register === "legal" ? 5 : 3;
+
   for (const entry of entries) {
     const match = { 0: entry.sentence, index: entry.index };
-    if (entry.tokens.length > 28) findings.push(finding(text, match, WARNING, "sentence", "sentence-over-28-words", `Ordinary sentence has ${entry.tokens.length} words; review whether a split preserves meaning.`));
+    if (entry.tokens.length > wordLimit) findings.push(finding(text, match, WARNING, "sentence", "sentence-over-28-words", `Ordinary sentence has ${entry.tokens.length} words; review whether a split preserves meaning.`));
     const joins = entry.tokens.filter((token) => joinWords.has(token)).length;
-    if (joins >= 3) findings.push(finding(text, match, WARNING, "sentence", "three-or-more-joined-clauses", `Sentence contains ${joins} clause-join proxies.`));
+    if (joins >= joinLimit) findings.push(finding(text, match, WARNING, "sentence", "three-or-more-joined-clauses", `Sentence contains ${joins} clause-join proxies.`));
     const prepCount = entry.tokens.filter((token) => prepositions.has(token)).length;
     if (prepCount >= 5) findings.push(finding(text, match, WARNING, "sentence", "preposition-stack", `Sentence contains ${prepCount} common prepositions.`));
     let nounRun = 0;
@@ -197,6 +267,33 @@ const sentenceWarnings = (text, masked, findings) => {
     if (openings[0] && openings.every((opening) => opening === openings[0])) {
       const entry = entries[index - 2];
       findings.push(finding(text, { 0: openings[0], index: entry.index }, WARNING, "structure", "repeated-openings", "Three consecutive sentences share the same two-word opening."));
+    }
+  }
+
+  if (register === "plain") {
+    for (let index = 3; index < entries.length; index += 1) {
+      const firstWords = entries.slice(index - 3, index + 1).map((entry) => entry.tokens[0] ?? "");
+      if (firstWords[0] && firstWords.every((word) => word === firstWords[0])) {
+        const entry = entries[index - 3];
+        findings.push(finding(text, { 0: firstWords[0], index: entry.index }, WARNING, "structure", "opener-monotony", `Four consecutive sentences start with "${firstWords[0]}"; vary sentence openings naturally.`));
+      }
+    }
+
+    // Staccato micro-fragment chains: 3+ consecutive 1-to-5-word sentences in prose.
+    let shortRun = 0;
+    let runStart = null;
+    for (const entry of entries) {
+      const isHeadingOrList = /^(?:#{1,6}\s|[-*+]\s|\d+[.)]\s)/.test(entry.sentence.trim());
+      if (!isHeadingOrList && entry.tokens.length >= 1 && entry.tokens.length <= 5 && /[.!?]$/.test(entry.sentence.trim())) {
+        if (shortRun === 0) runStart = entry;
+        shortRun += 1;
+        if (shortRun === 3) {
+          findings.push(finding(text, { 0: runStart.sentence, index: runStart.index }, WARNING, "structure", "staccato-fragment-chain", "Three or more consecutive ultra-short sentences create a formulaic staccato cadence."));
+        }
+      } else {
+        shortRun = 0;
+        runStart = null;
+      }
     }
   }
 };
@@ -222,6 +319,9 @@ const paragraphWarnings = (text, masked, findings) => {
 export function auditText(text, { register = "plain", exactTextRanges = [] } = {}) {
   if (!REGISTERS.has(register)) throw new Error(`unknown register: ${register}`);
   const masked = maskExactText(text, exactTextRanges);
+  const vocabMasked = maskRegisterCollocations(masked, register);
+  const advisoryVocab = REGISTER_ADVISORY_VOCABULARY[register] ?? new Set();
+  const connectiveSeverity = FORMAL_CONNECTIVE_REGISTERS.has(register) ? WARNING : HARD;
   const findings = [];
 
   scanRegex(text, masked, /\u2014/gu, HARD, "punctuation", "u+2014", "Unicode U+2014 is forbidden outside exact text.", findings);
@@ -229,10 +329,17 @@ export function auditText(text, { register = "plain", exactTextRanges = [] } = {
   dashSubstituteWarnings(text, masked, findings);
 
   for (const word of GENERIC_AI_VOCABULARY) {
-    scanRegex(text, masked, new RegExp(`\\b${escapeRegExp(word)}\\b`, "giu"), HARD, "canonical", `banned-vocabulary:${word}`, "Canonical banned vocabulary requires an explicit exact-text exception.", findings);
+    const severity = advisoryVocab.has(word) ? WARNING : HARD;
+    const message = severity === WARNING
+      ? `Review "${word}" in ${register} register: keep when domain-load-bearing, replace if vague filler.`
+      : "Canonical banned vocabulary requires an explicit exact-text exception.";
+    scanRegex(text, vocabMasked, new RegExp(`\\b${escapeRegExp(word)}\\b`, "giu"), severity, "canonical", `banned-vocabulary:${word}`, message, findings);
   }
   for (const phrase of CANONICAL_CONNECTIVES) {
-    scanRegex(text, masked, new RegExp(`\\b${escapeRegExp(phrase)}\\b`, "giu"), HARD, "canonical", `banned-connective:${phrase}`, "Canonical banned connective requires an explicit formal-genre or exact-text exception.", findings);
+    const message = connectiveSeverity === WARNING
+      ? `Formal connective "${phrase}" is permitted in ${register} prose when load-bearing; review for density.`
+      : "Canonical banned connective requires an explicit formal-genre or exact-text exception.";
+    scanRegex(text, masked, new RegExp(`\\b${escapeRegExp(phrase)}\\b`, "giu"), connectiveSeverity, "canonical", `banned-connective:${phrase}`, message, findings);
   }
   for (const [id, pattern] of CANONICAL_TEMPLATE_PATTERNS) {
     scanRegex(text, masked, pattern, HARD, "canonical", `banned-template:${id}`, "Canonical stock template is forbidden.", findings);
@@ -251,6 +358,8 @@ export function auditText(text, { register = "plain", exactTextRanges = [] } = {
   }
 
   for (const [index, pattern] of FALSE_REFRAMES.entries()) scanRegex(text, masked, pattern, WARNING, "structure", `false-reframe:${index + 1}`, "Review generic false-reframe construction.", findings);
+  for (const [index, pattern] of EVOLVED_NEGATIVE_PARALLELISM.entries()) scanRegex(text, masked, pattern, WARNING, "structure", `evolved-negative-parallelism:${index + 1}`, "Review modern negative-parallelism frame; state the real point directly.", findings);
+  scanRegex(text, masked, EPISTEMIC_CRUTCH, WARNING, "wording", "epistemic-crutch", "Review modern epistemic filler or theatrical pivot.", findings);
   scanRegex(text, masked, QUESTION_FRAGMENT_THEATER, WARNING, "structure", "question-fragment-theater", "Review generic question-fragment theater.", findings);
   scanRegex(text, masked, CONVERSATIONAL_THEATER, WARNING, "structure", "conversational-theater", "Review conversational theater against the active voice.", findings);
   scanRegex(text, masked, CORPORATE_HELPERS, WARNING, "wording", "corporate-helper", "Replace a corporate helper phrase with a direct verb when meaning permits.", findings);
@@ -260,9 +369,11 @@ export function auditText(text, { register = "plain", exactTextRanges = [] } = {
     scanRegex(text, masked, TRAILING_SO_CLAUSE, WARNING, "structure", "trailing-so-clause", "Review whether this so-clause spells out a consequence the reader already draws.", findings);
     scanRegex(text, masked, SOURCE_AS_DOCUMENT, WARNING, "register", "source-as-document", "Say what the person said or did instead of naming the source material.", findings);
     scanRegex(text, masked, ANNOUNCING_SENTENCE, WARNING, "structure", "announcing-sentence", "Review a sentence that announces what is coming instead of saying it.", findings);
+    scanRegex(text, masked, TEASER_SIGNPOST, WARNING, "structure", "teaser-signpost", "Delete the teaser signpost and open on the concrete fact.", findings);
+    scanRegex(text, masked, ANNOUNCED_QUOTE_LEAD_IN, WARNING, "structure", "announced-quote-lead-in", "Run the quote directly with plain attribution instead of announcing it.", findings);
   }
 
-  sentenceWarnings(text, masked, findings);
+  sentenceWarnings(text, masked, register, findings);
   paragraphWarnings(text, masked, findings);
 
   findings.sort((left, right) => left.line - right.line || left.column - right.column || left.rule.localeCompare(right.rule));

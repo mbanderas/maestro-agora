@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
-import { execFile } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { readFile, readdir } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
 import { evaluateBlindRun, validateAdjudicationRecords } from "../scripts/blind-summary.mjs";
 import { computeEvalTreeLock } from "../scripts/eval-locks.mjs";
 
@@ -16,7 +15,6 @@ const FROZEN_ROOT = join(ROOT, "evals", "blind", "v1.7.0");
 const REGRESSION_ROOT = join(ROOT, "evals", "regression", "conversion-context-v1.7.0-development");
 const ATTEMPT1_ROOT = join(ROOT, "evals", "regression", "conversion-context-v1.7.0-confirmatory-attempt1");
 const ATTEMPT2_ROOT = join(ROOT, "evals", "regression", "conversion-context-v1.7.0-confirmatory-attempt2");
-const execFileAsync = promisify(execFile);
 
 const [skill, conversionRuntime, conversion, craft, manifest] = await Promise.all([
   readFile(join(SKILL_ROOT, "SKILL.md"), "utf8"),
@@ -596,13 +594,29 @@ test("attempt2 pack remains exact locked regression evidence and separate from t
     ...attempt2Manifest.cases.map((item) => item.prompt_file),
   ].sort();
   assert.equal(sourceFiles.length, 23);
-  for (const relativePath of sourceFiles) {
-    const archived = await readFile(join(ATTEMPT2_ROOT, ...relativePath.split("/")));
-    const { stdout: frozenBlob } = await execFileAsync(
-      "git",
-      ["show", `37a744703df58aca5c92421a0eb41b99e9f54fb1:evals/blind/v1.7.0/${relativePath}`],
-      { cwd: ROOT, encoding: "buffer", maxBuffer: 16 * 1024 * 1024, windowsHide: true },
-    );
-    assert.equal(Buffer.compare(archived, frozenBlob), 0, `${relativePath} differs from its attempt2 freeze blob`);
+  const batchInput = sourceFiles.map((relativePath) => `37a744703df58aca5c92421a0eb41b99e9f54fb1:evals/blind/v1.7.0/${relativePath}\n`).join("");
+  const batchResult = spawnSync("git", ["cat-file", "--batch"], {
+    cwd: ROOT,
+    input: batchInput,
+    maxBuffer: 16 * 1024 * 1024,
+    windowsHide: true,
+  });
+  assert.equal(batchResult.status, 0, batchResult.stderr?.toString("utf8"));
+  const stdout = batchResult.stdout;
+  let offset = 0;
+  const archivedBlobs = await Promise.all(
+    sourceFiles.map((relativePath) => readFile(join(ATTEMPT2_ROOT, ...relativePath.split("/")))),
+  );
+  for (const [index, relativePath] of sourceFiles.entries()) {
+    const headerEnd = stdout.indexOf(0x0a, offset);
+    assert.notEqual(headerEnd, -1, `missing git cat-file header for ${relativePath}`);
+    const header = stdout.subarray(offset, headerEnd).toString("utf8");
+    const match = /^[0-9a-f]{40} blob (\d+)$/.exec(header);
+    assert.ok(match, `unexpected git cat-file header for ${relativePath}: ${header}`);
+    const size = Number(match[1]);
+    const bodyStart = headerEnd + 1;
+    const frozenBlob = stdout.subarray(bodyStart, bodyStart + size);
+    offset = bodyStart + size + 1;
+    assert.equal(Buffer.compare(archivedBlobs[index], frozenBlob), 0, `${relativePath} differs from its attempt2 freeze blob`);
   }
 });

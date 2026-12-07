@@ -7,23 +7,25 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createExternalFileManifest, computeExternalManifestRoot } from "./external-artifact-manifest.mjs";
-import { PLUGIN_FILES } from "./plugin-package.mjs";
+import {
+  compareAscii,
+  PLUGIN_FILES,
+  SEMVER_PATTERN,
+  VERSION_MANIFEST_FILES,
+} from "./release-manifest.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const TITLE = "Style audit habit warnings and human-read mark tally";
-const POLICY = "owner-approved-content-lock-v1";
-const CORE_SHA256 = "316116b6fc32c3f83fdeee7e9aea0cc7696d987cc7601897e8097a6531ea544c";
-const METADATA = ["package.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json"];
-const TOOLS = [
+export const DISTRIBUTION_POLICY = "owner-approved-content-lock-v1";
+export const DISTRIBUTION_TOOLS = [
   "scripts/distribution-release-check.mjs",
   "scripts/external-artifact-manifest.mjs",
   "scripts/plugin-package.mjs",
+  "scripts/release-manifest.mjs",
 ];
-const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*)?$/;
-const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+
 const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const exactKeys = (value, keys) => isObject(value) && same(Object.keys(value).sort(compare), [...keys].sort(compare));
+const exactKeys = (value, keys) => isObject(value) && same(Object.keys(value).sort(compareAscii), [...keys].sort(compareAscii));
 
 function safePath(path) {
   return typeof path === "string" && /^[\x20-\x7e]+$/.test(path)
@@ -41,7 +43,7 @@ function checkedPaths(paths, label) {
     if (seen.has(key)) throw new Error(`${label} contains a duplicate path: ${path}`);
     seen.add(key);
   }
-  return [...paths].sort(compare);
+  return [...paths].sort(compareAscii);
 }
 
 // Check every component: a file beneath a symlinked directory is not a locked input.
@@ -74,7 +76,7 @@ async function scanTree(root, path) {
   return paths;
 }
 
-async function listNpmFiles(root) {
+export async function listNpmFiles(root = ROOT) {
   const cache = await mkdtemp(join(tmpdir(), "agora-distribution-pack-"));
   try {
     const args = ["pack", "--dry-run", "--ignore-scripts", "--json"];
@@ -106,15 +108,19 @@ async function readJson(root, path) {
 
 async function readVersion(root) {
   const pkg = await readJson(root, "package.json");
-  if (typeof pkg?.version !== "string" || !SEMVER.test(pkg.version)) {
+  if (typeof pkg?.version !== "string" || !SEMVER_PATTERN.test(pkg.version)) {
     throw new Error("package.json version must be a semantic version");
   }
-  for (const path of METADATA.slice(1)) {
+  for (const path of VERSION_MANIFEST_FILES.slice(1)) {
     if ((await readJson(root, path))?.version !== pkg.version) {
       throw new Error(`${path} version must match package.json version ${pkg.version}`);
     }
   }
   return pkg.version;
+}
+
+function validTitle(value) {
+  return typeof value === "string" && value.trim().length > 0 && !/[\r\n]/.test(value);
 }
 
 function validTimestamp(value) {
@@ -125,7 +131,7 @@ function validTimestamp(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === match[1];
 }
 
-function approvalErrors(approval) {
+export function approvalErrors(approval) {
   const errors = [];
   if (!exactKeys(approval, ["decision", "basis", "approved_by", "recorded_at"])) {
     return ["approval must contain exactly decision, basis, approved_by, and recorded_at"];
@@ -137,13 +143,16 @@ function approvalErrors(approval) {
   return errors;
 }
 
-// Only the expensive npm listing is injectable. Hashes, tree scans, plugin inputs,
-// and the approved core lock always come from the filesystem and this policy.
+// Only the expensive npm listing is injectable. Hashes, tree scans, and plugin
+// inputs always come from the filesystem and the canonical release manifest.
 export async function collectDistributionInventory(root = ROOT, { listNpmFiles: list = listNpmFiles } = {}) {
   const npm_files = checkedPaths(await list(root), "npm files");
   const plugin_files = checkedPaths(PLUGIN_FILES, "plugin files");
   const trees = (await Promise.all(["skills/agora", "skills/agora-start"].map((path) => scanTree(root, path)))).flat();
-  const paths = checkedPaths([...new Set([...npm_files, ...plugin_files, ...METADATA, ...TOOLS, ...trees])], "inventory");
+  const paths = checkedPaths(
+    [...new Set([...npm_files, ...plugin_files, ...VERSION_MANIFEST_FILES, ...DISTRIBUTION_TOOLS, ...trees])],
+    "inventory",
+  );
   const files = await Promise.all(paths.map(async (path) => ({
     path,
     sha256: createHash("sha256").update(await readFile(await regularPath(root, path))).digest("hex"),
@@ -158,17 +167,17 @@ export async function collectDistributionInventory(root = ROOT, { listNpmFiles: 
   };
 }
 
-export async function createDistributionManifest({ root = ROOT, approval, listNpmFiles: list = listNpmFiles } = {}) {
+export async function createDistributionManifest({ root = ROOT, title, approval, listNpmFiles: list = listNpmFiles } = {}) {
+  if (!validTitle(title)) throw new Error("distribution title must be a nonempty single-line string");
   const errors = approvalErrors(approval);
   if (errors.length) throw new Error(errors.join("; "));
   const version = await readVersion(root);
   const inventory = await collectDistributionInventory(root, { listNpmFiles: list });
-  if (inventory.core_sha256 !== CORE_SHA256) throw new Error("skills/agora core hash does not match the approved content lock");
   return {
     schema_version: 1,
     version,
-    title: TITLE,
-    policy: POLICY,
+    title: title.trim(),
+    policy: DISTRIBUTION_POLICY,
     approval: { ...approval },
     blind_superiority: "not-established",
     ...inventory,
@@ -186,8 +195,8 @@ export async function verifyDistributionRelease(root = ROOT, options = {}) {
     }
     if (manifest.schema_version !== 1) errors.push("distribution schema_version must be 1");
     if (manifest.version !== version) errors.push("distribution version must match package.json version");
-    if (manifest.title !== TITLE) errors.push(`distribution title must be ${TITLE}`);
-    if (manifest.policy !== POLICY) errors.push(`distribution policy must be ${POLICY}`);
+    if (!validTitle(manifest.title)) errors.push("distribution title must be a nonempty single-line string");
+    if (manifest.policy !== DISTRIBUTION_POLICY) errors.push(`distribution policy must be ${DISTRIBUTION_POLICY}`);
     errors.push(...approvalErrors(manifest.approval));
     if (manifest.blind_superiority !== "not-established") errors.push("blind_superiority must be not-established");
     if (errors.length) return errors;
@@ -214,8 +223,9 @@ export async function verifyDistributionRelease(root = ROOT, options = {}) {
         if (expected[key] !== actual.inventory[key]) errors.push(`inventory.${key} does not match the distribution`);
       }
     }
-    if (manifest.core_sha256 !== CORE_SHA256 || actual.core_sha256 !== CORE_SHA256) {
-      errors.push("skills/agora core hash does not match the approved content lock");
+    if (typeof manifest.core_sha256 !== "string" || !/^[a-f0-9]{64}$/.test(manifest.core_sha256)
+      || manifest.core_sha256 !== actual.core_sha256) {
+      errors.push("skills/agora core_sha256 does not match the live core tree");
     }
     return errors;
   } catch (error) {

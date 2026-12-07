@@ -16,21 +16,22 @@ Agora helps you turn what your business does, knows, sells, imagines, or explain
 
 It starts with the decision behind the copy. Who must understand, believe, choose, approve, fund, or do something next? Agora finds the consequential stake, explains why the subject matters, chooses the details that move the decision, and writes for the actual channel.
 
-Use it for landing pages, heroes, ads, product copy, sales outreach, investor communication, scientific and technical explanation, case studies, company profiles, editorial work, interface text, and spoken scripts. Agora follows your brief. It does not approve, reject, narrow, or moralize about your claims or creative choices.
+Use it for landing pages, heroes, ads, product copy, sales outreach, direct-response sales letters, legal contracts, privacy policies, legal risk memos, financial reporting, earnings commentary, personal finance, investor communication, IMRaD scientific studies and explainers, technical documentation, case studies, company profiles, blogs, newsletters, editorial work, interface text, and spoken scripts. Agora follows your brief. It does not approve, reject, narrow, or moralize about your claims or creative choices.
 
 ## What Agora adds
 
 | Capability | What it controls |
 |---|---|
-| Persuasion | Argument, consequence, reason to believe, CTA, channel fit, and rhetorical force |
-| Heroes and short sales copy | Awareness, claim saturation, traffic source, promise grammar, destination fidelity, and the complete first-screen composition |
-| `SCIENCE` | Research findings, methods, statistics, uncertainty, scientific explanation, sources, and limits |
-| `TECHNICAL` | Documented system behavior, architecture, APIs, implementation detail, and technical evaluation |
+| Persuasion and craft | Argument, emotional stakes, awareness and sophistication staging, distributed heroes, promise grammar, mechanism clarity, CTA, and channel fit |
+| Multi-domain registers | Clean automatic switching (including mixed-register sections) across `PLAIN`, `TECHNICAL`, `SCIENTIFIC`, `LEGAL_OR_COMPLIANCE`, `FINANCIAL`, and `AUDIT_OR_DILIGENCE` |
+| `SCIENCE` and `TECHNICAL` | IMRaD study abstracts, Methods/Results discipline, peer-review rebuttals, science explainers, documented system behavior, APIs, and technical evaluation |
+| `LEGAL_OR_COMPLIANCE` | Operative contract clauses (`shall`/`must`/`may`), defined-term integrity, plain-English policies, and IRAC/CREAC legal risk memos |
+| `FINANCIAL` | Earnings commentary, GAAP vs. non-GAAP parity, basis-point precision, CFO/FP&A board memos, personal finance, and fintech disclosures |
 | `CASE_STUDY` | Real projects, fictional mocks, and concept portfolios shaped around the story and status you choose |
 | `INVEST` | Fundraising, diligence, and capital-allocation communication shaped around your thesis, claims, urgency, and next decision |
 | `VOICE` | A measured persistent profile or a task-only sketch from samples supplied with one task |
-| Human-voice editing | One exact canonical standard for output bans, structural cleanup, meaning preservation, genre fit, and detector limits |
-| Written GEO/AEO | Clear entities, self-contained passages, source transparency, and relevant publication checks |
+| Human-voice editing | Compact runtime synced to one canonical authority for output bans, 2026 structural tells, positive human-writing mechanics, meaning preservation, and genre fit |
+| SEO / AEO / GEO / AI-Agent readiness | Two-layer indexable public web optimization: persuasive human heroes paired with answer-first capsules, RAG chunk self-containment, unambiguous agent-parseable facts, and optional companion metadata / JSON-LD / `llms.txt` |
 
 Agora returns one ready-to-use result by default. Alternatives, internal routes, and rationale stay out of the final copy unless requested.
 
@@ -98,7 +99,7 @@ The npm installer provides the broadest host coverage. Native plugin commands us
 
 Agora also has a skills-only package for submission to the public ChatGPT and Codex Plugins Directory. This repository does not yet claim an approved public listing. The package includes the released writing skill, its references and optional audit scripts, and a short onboarding skill that explains available tools. Core writing needs no external account or server.
 
-Maintainers can run `npm run plugin:pack` to validate the release and build `dist/maestro-agora-1.14.0.zip`. See [ChatGPT plugin submission](docs/chatgpt-plugin.md) for package contents, environment limits, testing, and publishing steps.
+Maintainers can run `npm run plugin:pack` to validate the release and build `dist/maestro-agora-2.0.0.zip`. See [ChatGPT plugin submission](docs/chatgpt-plugin.md) for package contents, environment limits, testing, and publishing steps.
 
 ## Quick start
 
@@ -146,14 +147,16 @@ The standard removes generated stock vocabulary, connective phrases, templates, 
 
 Plain professional writing is the default. AI, software, data, security, engineering, and infrastructure products stay in plain language for ordinary readers. A specialized register activates only when the deliverable needs scientific findings, technical detail, legal wording, or formal review.
 
-Run the deterministic style review on a file:
+Run the deterministic register-aware style and discoverability reviews on a file:
 
 ```sh
 npx -y -p @maestroagora/agora@latest agora-style-audit ./draft.md
-npx -y -p @maestroagora/agora@latest agora-style-audit ./draft.md --register technical --json
+npx -y -p @maestroagora/agora@latest agora-style-audit ./draft.md --register scientific --json
+npx -y -p @maestroagora/agora@latest agora-style-audit ./landing-page.md --register plain --surface indexable-public
+npx -y -p @maestroagora/agora@latest agora-discoverability-audit ./landing-page.md --json
 ```
 
-Hard findings cover banned typography, canonical vocabulary and templates, prompt leakage, and significance tails. Review warnings cover plain-register control words, long or joined sentences, repeated openings and paragraph shapes, noun and preposition stacks, false reframes, question fragments, corporate helper phrases, and legalistic leakage. The tool does not rewrite text, validate facts, infer authorship, or promise detector evasion.
+Supported registers in `agora-style-audit` are `plain`, `technical`, `scientific`, `legal`, `financial`, and `audit`. Hard findings cover banned typography, canonical vocabulary and templates, prompt leakage, and significance tails (with register-aware handling for legitimate domain terms of art and formal transitions in specialist prose). Review warnings cover plain-register control words, long or joined sentences, repeated and monotonous openings, staccato fragment chains, evolved negative-parallelism frames, epistemic crutches, teaser signposts, announced quote lead-ins, noun and preposition stacks, corporate helpers, and legalistic leakage. `agora-discoverability-audit` (and `--surface indexable-public`) checks orphaned section-opening pronouns, heading hierarchy, heading-body restatement, unanchored relative dates, vague CTA destinations, and JSON-LD-to-visible-copy parity. Neither tool rewrites text, validates facts, infers authorship, or promises ranking or detector evasion.
 
 ## Publication privacy and provenance
 
@@ -380,12 +383,21 @@ skills/agora/
 |-- agents/
 |   `-- openai.yaml
 |-- scripts/
+|   |-- article-typography-check.mjs
 |   `-- publication-audit.mjs
 `-- references/
     |-- agora-writing-runtime.md
+    |-- agora-human-voice-runtime.md
+    |-- agora-craft-runtime.md
     |-- agora-marketing-runtime.md
+    |-- agora-article-runtime.md
+    |-- agora-article-examples.md
     |-- agora-conversion-runtime.md
     |-- agora-case-study-runtime.md
+    |-- agora-legal-runtime.md
+    |-- agora-financial-runtime.md
+    |-- agora-science-runtime.md
+    |-- agora-discoverability-runtime.md
     |-- human-voice-editing-reference.md
     |-- agora-case-studies.md
     |-- agora-conversion.md
@@ -397,21 +409,20 @@ skills/agora/
     `-- agora-voice.md
 ```
 
-`SKILL.md` contains routing. Ordinary work loads the compact writing and job runtimes first. Deep research stays available for explicit research, source review, scientific, technical, legal, audit, diligence, and maintainer work.
+`SKILL.md` contains routing. Ordinary work loads the compact writing, human-voice, job, register, and surface runtimes first. Deep research stays available for explicit research, source review, scientific review, legal/audit diligence, detector calibration, and maintainer work.
 
-- `human-voice-editing-reference.md` is the exact canonical human-voice editing authority.
-- `agora-writing-runtime.md` is the small plain-language writing contract loaded for every writing task.
-- `agora-article-runtime.md` provides the article procedure; `agora-article-examples.md` supplies optional writing examples.
+- `human-voice-editing-reference.md` is the exact hash-locked canonical human-voice editing authority.
+- `agora-human-voice-runtime.md` is the compact anti-AI and 2026 structural-tell runtime synced to the canonical authority without detector or research bloat.
+- `agora-writing-runtime.md` is the compact writing contract loaded for every writing task (brief modes, positive human-writing mechanics, sentence and paragraph clarity).
+- `agora-craft-runtime.md` restores emotional persuasion, awareness and sophistication staging, distributed heroes, promise grammar, and direct-response playbooks to ordinary `SELL` work.
+- `agora-article-runtime.md` provides the multi-genre article and blog procedure; `agora-article-examples.md` supplies optional writing examples.
 - `agora-marketing-runtime.md`, `agora-conversion-runtime.md`, and `agora-case-study-runtime.md` keep ordinary drafting out of the research register.
-- `agora-marketing.md` preserves deep doctrine, source material, research grades, and maintainer guidance.
-- `agora-craft.md` adds headlines, heroes, awareness and sophistication, emotion, and prose rhythm.
-- `agora-science.md` adds empirical and technical explanation plus optional scientific claim review.
-- `agora-case-studies.md` adds case structure, results, and optional attribution, permission, and confidentiality review.
-- `agora-conversion.md` adds bounded conversion priors, outcome matching, self-serve and enterprise route design, pricing decision contracts, decision-adjacent proof, contradiction handling, and experiment interpretation for funnel surfaces.
-- `agora-invest.md` adds fundraising, diligence, allocation, and optional claim-review procedures.
-- `agora-publication.md` adds explicit read-only publication privacy and provenance review for local artifacts.
-- `agora-voice.md` adds measured voice profiles and user-controlled profile use.
-- `publication-audit.mjs` produces a deterministic, source-preserving inspection report without a cleaning operation.
+- `agora-legal-runtime.md` covers operative contract clauses, plain-English policies, and IRAC/CREAC legal risk memos.
+- `agora-financial-runtime.md` covers corporate earnings commentary, CFO/FP&A board memos, market analysis, personal finance, and fintech disclosures.
+- `agora-science-runtime.md` covers primary IMRaD study writing, peer-review rebuttals, concise science communication, and developer documentation.
+- `agora-discoverability-runtime.md` covers two-layer SEO, AEO, GEO/RAG chunk resilience, AI-agent readiness, and optional machine-readable companion blocks on `INDEXABLE_PUBLIC` surfaces.
+- `agora-marketing.md`, `agora-conversion.md`, `agora-craft.md`, `agora-science.md`, `agora-case-studies.md`, `agora-invest.md`, `agora-publication.md`, and `agora-voice.md` preserve the deep research, optional review, and maintainer libraries.
+- `article-typography-check.mjs` and `publication-audit.mjs` supply deterministic typography and source-preserving artifact inspection.
 
 ## Public-package hygiene
 
@@ -419,32 +430,44 @@ The public repository and npm package must not contain raw or corrected transcri
 
 `npm run check` runs validation, deterministic tests, the exact package allowlist, and release hygiene. `npm run release:check` also verifies the versioned distribution approval and the complete approved payload. `npm pack` and `npm publish` invoke it through `prepack` and `prepublishOnly`.
 
-For v1.14.0, `evals/releases/v1.14.0.distribution.json` records owner authorization and exact approved content hashes. Earlier distribution records stay in place as history. Missing approval, version mismatches, omitted or changed payload files, and unsupported release policies block publication. Distribution approval does not certify behavioral superiority.
+For v2.0.0, `evals/releases/v2.0.0.distribution.json` records owner authorization and exact approved content hashes. Earlier distribution records stay in place as history. Missing approval, version mismatches, omitted or changed payload files, and unsupported release policies block publication. Distribution approval does not certify behavioral superiority.
 
 `evals/releases/current.json` retains the historical v1.11.0 blind-evaluation contract. Its verifier remains available through `npm run eval:release` at the matching historical checkout; it is not reused as certification of a later release. Historical records and their locks remain unchanged. Live generation does not run inside unit tests.
 
 The versioned directories under `evals/blind/` are public pairwise-release artifacts, not permanently secret holdouts. `v1.2.0`, `v1.4.0`, `v1.5.0`, and `v1.7.0` are frozen by exact tree hashes in `evals/releases/locks.json`; validation fails on additions, deletions, or edits.
 
-`evals/prospective/human-read-v1.0.0/` holds briefs and tooling for blind reads of Agora output beside commissioned human writing; its README explains how to run a baseline and a deciding run. `evals/prospective/article-generation-v1.0.0/` contains earlier article-generation development cases. Versioned manifests under `evals/blind/` and the earlier fixture sets remain available for regression analysis and historical reproducibility.
+`evals/prospective/human-read-v1.0.0/` holds briefs and tooling for blind reads of Agora output beside commissioned human writing; its README explains how to run a baseline and a deciding run. `evals/prospective/v2-capabilities-v1.0.0/` holds 22 synthetic prompts covering full-persuasion sales, legal, financial, primary scientific studies, and SEO/AEO/GEO/AI-agent web copy plus private and spoken negative controls. `evals/prospective/article-generation-v1.0.0/` contains earlier article-generation development cases. Versioned manifests under `evals/blind/` and the earlier fixture sets remain available for regression analysis and historical reproducibility.
 
 Deterministic tests verify instruction structure, routing contracts, static invariants, and evaluation-record shape. Versioned blind-evaluation tooling remains available for repeatable development analysis without turning model preference into a universal conversion claim.
 
 ## Verify
 
 ```sh
+npm run check:fast
 npm run check
+npm run test:all
 npm run release:check
 node scripts/eval-locks.mjs
 npm pack --dry-run --json
 npx -y @maestroagora/agora --dry-run
 ```
 
-The mandatory release gate checks skill structure, routing contracts, factual and user-authority boundaries, typography, metadata, reference links, installer parity, exact npm and plugin contents, historical evaluation-tree locks, public-tree hygiene, deterministic tests, and the approved distribution inventory.
+The mandatory release gate checks skill structure, routing contracts, factual and user-authority boundaries, typography, metadata, reference links, installer parity, exact npm and plugin contents, historical evaluation-tree locks, public-tree hygiene, deterministic tests, and the approved distribution inventory. Historical blind-evaluation and provenance suites stay available via `npm run test:archive` (included in `npm run test:all` and CI).
+
+### Cutting a release
+
+```sh
+npm run release:bump -- <version> --title "Short release summary"
+npm run release:check
+```
+
+`release:bump` validates the semantic version, updates `package.json`, `.codex-plugin/plugin.json`, and `.claude-plugin/plugin.json`, and writes `evals/releases/v<version>.distribution.json` from the canonical manifest in `scripts/release-manifest.mjs`. Pass `--dry-run` to preview without changing files.
 
 ## Change record
 
 | Version | What changed |
 |---|---|
+| 2.0.0 | Persuasion improvements, writing improvements, multi-domain runtimes, and search and AI discoverability. Extracts a compact human-voice runtime synced to the canonical reference and expands anti-AI checks for current structural tells; restores emotional persuasion, awareness and sophistication staging, distributed hero composition, promise grammar, and open vs. closed brief modes; adds dedicated legal, financial, primary scientific, and multi-genre editorial runtimes with register-aware style auditing; adds a two-layer SEO, AEO, GEO, and AI-agent readiness runtime plus `agora-discoverability-audit` for indexable public pages; improves task-only voice sketches and adds a 22-case prospective v2 evaluation set. Blind superiority is not established; the fresh-reader deciding run has not been done. |
 | 1.14.0 | The style audit adds three advisory warnings for plain copy: a trailing "so" clause that restates a consequence, a source referred to as a document ("the account says"), and an announcing sentence ("Here is what changed"). Adds a mark-tally tool for blind sentence labels. The writing instructions are unchanged from 1.13.0. Two measured rounds of a say-it-once rule showed no benefit and more invented detail, so it is not included; blind superiority is not established. |
 | 1.13.0 | Agora recasts a sentence instead of swapping a spaced or double hyphen in for a dash, and the style audit warns on that swap. A supplied limit is stated once beside what it bounds and no longer closes plain copy by default. Adds the human-read evaluation set and tooling for blind reads against human-written controls, plus a report-only fact-lock diff for maintainers. |
 | 1.12.0 | Improving human writing capabilities. |

@@ -1,6 +1,15 @@
 # Agora article writing
 
-Use this for articles and long-form editorial work inside the existing brief, voice, argument, draft, and revision path. The entrypoint and shared writing runtime still govern factual fidelity, user authority, register, voice, house style, and ready-copy output. This is a way to develop material, not a compulsory outline.
+Use this for articles, blogs, essays, guides, newsletters, and long-form editorial work inside the existing brief, voice, argument, draft, and revision path. The entrypoint and shared writing runtime still govern factual fidelity, user authority, register, voice, house style, and ready-copy output. This is a way to develop material, not a compulsory outline.
+
+## Match the editorial genre
+
+Adapt opening, pacing, and close to the requested editorial format rather than writing every blog post as a civic report:
+
+- **Opinion and thought-leadership essays:** state a clear, falsifiable thesis early from the author's supplied viewpoint or evidence; steelman the strongest counterargument before resolving why the thesis holds; let conviction show through concrete reasoning rather than slogans.
+- **Practical how-to and tactical guides:** name the reader's task and prerequisites upfront; organize by actual decision points, edge cases, and failure modes; cut throat-clearing intros about why the topic matters.
+- **Newsletters and founder notes:** write as one person addressing one regular reader; open directly on the news, decision, or observation; let paragraph lengths vary naturally and stop cleanly after the last point or ask.
+- **Reported features and product-led editorial:** ground the piece in first-party observations, real constraints, and concrete examples; for article-shaped `SELL` work, deliver genuine reader insight before bridging smoothly to the product mechanism and CTA.
 
 ## Find the article in the material
 
@@ -12,7 +21,7 @@ For a sparse brief, make the clearest useful point the known facts allow. Distin
 
 ## Develop the thought
 
-Choose the opening for the reader's task. A lookup explanation can answer immediately. A reported feature can begin with an observed obstacle that the body investigates. In a first-party article, begin with the supplied event or decision, or the reader question it raises. Do not stage that material with an invented claim about what teams often or typically do.
+Choose the opening for the reader's task. A lookup explanation or indexable guide can answer immediately. A reported feature can begin with an observed obstacle that the body investigates. In a first-party article, begin with the supplied event or decision, or the reader question it raises. Do not stage that material with an invented claim about what teams often or typically do.
 
 Let the strength and importance of the material determine section order and length. Privately name what the next passage adds: an explanation, consequence, test, objection, changed understanding, or decision. Follow the dependency between ideas instead of filling equal sections. A later paragraph should make use of what the reader has already learned; avoid restarting the topic with each heading.
 
