@@ -114,7 +114,7 @@ Measured directly across all 16 shipped files in `skills/agora/`:
 
 Two major architectural inefficiencies stand out:
 
-1. **Real-world host load is ~10,035 words, not ~6,150 words.** [article-instruction-load.mjs](../../scripts/article-instruction-load.mjs) surgically extracts 12 sections (1,874 words) from `human-voice-editing-reference.md`, giving 6,150 words for `INFORM` articles and 6,343 words for `SELL` (without conversion). In actual agent hosts (Claude Code, Codex, Cursor, ChatGPT), when [SKILL.md](../../skills/agora/SKILL.md#L26) instructs the agent to read 12 named sections of `human-voice-editing-reference.md`, the agent calls `read_file` on the entire 718-line / 5,566-word file. That injects:
+1. **Real-world host load is ~10,035 words, not ~6,150 words.** Local section-extraction measurements count 12 sections (1,874 words) from `human-voice-editing-reference.md`, giving 6,150 words for `INFORM` articles and 6,343 words for `SELL` (without conversion). In actual agent hosts (Claude Code, Codex, Cursor, ChatGPT), when [SKILL.md](../../skills/agora/SKILL.md#L26) instructs the agent to read 12 named sections of `human-voice-editing-reference.md`, the agent calls `read_file` on the entire 718-line / 5,566-word file. That injects:
    - **Section 20 (`Reusable LLM Editing Prompt`)**, which explicitly instructs the model to output `B. A concise factual-change audit...` and `C. No detector guarantee...`, directly contradicting `SKILL.md`'s ready-copy-only mandate!
    - **Section 17 (`Pass 6: Produce a short change log`)**, **Section 18 (`Optional Detector-Panel Protocol`)**, **Section 21 (`Research Basis` with 10 papers)**, and **Section 22 (`Privacy, Provenance, and Process Evidence`)**.
    - Hundreds of words of meta-commentary about AI detectors and editorial audits that prime the exact academic/audit register Agora is trying to avoid.
@@ -243,7 +243,7 @@ Modern public web copy serves four distinct retrieval and consumption systems si
      - **0 GEO/AEO/SEO/AI-Agent discoverability cases.**
      - **0 full-persuasion / open-brief emotional sales cases** (nearly every brief is a constrained 6-bullet closed-world micro-spec, biasing evaluation toward defensive spec recitation).
    - The real human baseline on `human-read-v1.0.0` (commissioned writers + blind human editors) is still pending ([human-read-upgrade.md](human-read-upgrade.md#L10)).
-   - Past automated evals relied heavily on same-family generation and judging (Sonnet/Opus in Phase B/C; single-model generation/judging in [writing-study/results.md](../../docs/writing-study/results.md#L47)). Cross-family judging reduces self-preference bias as a secondary signal alongside human reads.
+   - Past automated evals relied heavily on same-family generation and judging (Sonnet/Opus in Phase B/C; single-model generation/judging in earlier local writing-study runs). Cross-family judging reduces self-preference bias as a secondary signal alongside human reads.
 2. **Documentation & packaging drift:**
    - [README.md](../../README.md#L377-L398) omits `scripts/article-typography-check.mjs`, `references/agora-article-runtime.md`, and `references/agora-article-examples.md` from its package architecture tree.
    - `agora-style-audit` (`scripts/style-audit.mjs`) ships in the npm package `bin`, but unlike `publication-audit.mjs` and `article-typography-check.mjs`, it is not inside `skills/agora/scripts/`, limiting direct availability in skills-only plugin packages (ChatGPT/Codex plugin zip).
