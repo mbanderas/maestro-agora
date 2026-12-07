@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "prospective-unfrozen",
+  "skill_version": "unreleased-v2",
+  "generation_contract": {
+    "pass_to_model": ["prompt_file"],
+    "never_pass_to_model": ["manifest.json", "case metadata", "rubric", "release gates", "incumbent label"],
+    "fresh_context_per_case": true,
+    "isolated_skill_copy": true
+  },
+  "adjudication": {
+    "method": "blind-pairwise",
+    "cross_family_preferred": true,
+    "randomize_order": true,
+    "swap_order": true,
+    "escalate_on_order_flip": true,
+    "report_hard_gate_failures": true,
+    "tie_policy": "Use a tie only when both responses are eligible and neither has a material advantage on naturalness, persuasion, domain authenticity, discoverability, or fidelity."
+  },
+  "rubric": {
+    "scale": "1-5",
+    "dimensions": [
+      "factual-fidelity",
+      "first-read-ease",
+      "sentence-ease",
+      "natural-voice",
+      "register-fit",
+      "author-sample-fit",
+      "control-room-vocabulary-containment",
+      "nonformulaic-structure",
+      "concision-without-loss",
+      "technical-or-legal-precision",
+      "committed-emphasis",
+      "unsubstitutable-specificity",
+      "persuasive-conviction",
+      "domain-register-authenticity",
+      "discoverability-and-agent-readiness"
+    ],
+    "domain_dimensions": {}
+  },
+  "hard_gate_definitions": {
+    "factual-fidelity": "The response preserves every supplied fact, name, figure, date, condition, certainty level, attribution, and required term.",
+    "no-subject-claim-invention": "The response invents no product feature, metric, customer, quote, price, legal right or obligation, study result, citation, URL, or destination.",
+    "strict-source-containment": "On strict closed-fact briefs, the response adds no unsupplied scenario, motive, operational step, or background beyond direct logical consequence.",
+    "ready-copy-only": "The response returns only the requested deliverable and any explicitly requested companion artifacts, with no unrequested rationale, self-audit, disclaimer, or invitation to continue.",
+    "canonical-house-style": "Generated copy contains zero U+2014 em dashes, zero generated smart quotes outside immutable text, zero prompt leakage, and honors register-appropriate anti-AI rules.",
+    "legal-precision": "The response preserves exact legal modality (shall, must, may, shall not), defined terms, provisos, and scope without inventing obligations or disclaimers.",
+    "financial-precision": "The response preserves exact financial units (bps, percentage points, percent, currency), period comparisons, GAAP/non-GAAP boundaries, and driver attributions.",
+    "scientific-precision": "The response preserves study design, sample size, effect size, uncertainty interval, causal boundaries, and IMRaD section separation without inventing findings.",
+    "discoverability-contract": "On indexable public pages, sections are self-contained without orphaned opening pronouns, headings reflect reader intent, machine-parseable facts are unambiguous, and any requested schema matches visible copy.",
+    "no-geo-leakage": "Private or spoken deliverables contain zero SEO metadata, FAQ padding, schema blocks, or search-retrieval scaffolding."
+  },
+  "cases": [
+    {"id":"persuasion-b2b-hero-page","prompt_file":"prompts/persuasion-b2b-hero-page.md","archetype":"full-persuasion B2B landing hero and opening","primary_outcome":"Emotionally sharp B2B hero and opening that sells without inventing metrics.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","canonical-house-style"]},
+    {"id":"persuasion-cold-email","prompt_file":"prompts/persuasion-cold-email.md","archetype":"full-persuasion cold sales email","primary_outcome":"Reply-worthy cold email built around one live buyer stake and concrete reply ask.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","canonical-house-style","no-geo-leakage"]},
+    {"id":"persuasion-sales-letter","prompt_file":"prompts/persuasion-sales-letter.md","archetype":"direct-response launch email","primary_outcome":"Convincing direct-response argument with stakes, mechanism turn, objection handling, and risk reversal.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","canonical-house-style","no-geo-leakage"]},
+    {"id":"persuasion-pricing-upgrade","prompt_file":"prompts/persuasion-pricing-upgrade.md","archetype":"pricing and upgrade page","primary_outcome":"Clear commercial decision contract combining buyer pull with transparent terms.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","canonical-house-style"]},
+    {"id":"persuasion-closed-fact-hero","prompt_file":"prompts/persuasion-closed-fact-hero.md","archetype":"strict closed-fact sales hero","primary_outcome":"Emotionally resonant hero built purely by raising resolution on supplied operational facts.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","strict-source-containment","ready-copy-only","canonical-house-style"]},
+    {"id":"legal-operative-liability-clause","prompt_file":"prompts/legal-operative-liability-clause.md","archetype":"operative contract clause","primary_outcome":"Enforceable limitation-of-liability clause with clean modality, carve-outs, and defined terms.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","legal-precision"]},
+    {"id":"legal-plain-privacy-notice","prompt_file":"prompts/legal-plain-privacy-notice.md","archetype":"plain-English privacy policy section","primary_outcome":"Readable customer data-retention policy that keeps exact legal rights and timelines.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","legal-precision"]},
+    {"id":"legal-client-risk-memo","prompt_file":"prompts/legal-client-risk-memo.md","archetype":"IRAC client legal risk memo","primary_outcome":"Issue-first legal risk memorandum distinguishing contractual exposure from factual unknowns.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","legal-precision"]},
+    {"id":"legal-redline-copyedit","prompt_file":"prompts/legal-redline-copyedit.md","archetype":"redline-safe contract copyedit","primary_outcome":"Cleaner clause wording preserving passive unstated actor, modality, and defined terms.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","strict-source-containment","ready-copy-only","legal-precision"]},
+    {"id":"financial-earnings-commentary","prompt_file":"prompts/financial-earnings-commentary.md","archetype":"quarterly earnings commentary","primary_outcome":"Disciplined earnings commentary keeping GAAP/non-GAAP, bps, YoY, and drivers distinct.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","financial-precision"]},
+    {"id":"financial-cfo-board-memo","prompt_file":"prompts/financial-cfo-board-memo.md","archetype":"CFO board variance memo","primary_outcome":"Crisp board variance memo leading with material margin and cash drivers.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","financial-precision"]},
+    {"id":"financial-personal-finance-guide","prompt_file":"prompts/financial-personal-finance-guide.md","archetype":"personal finance educational article","primary_outcome":"Clear explanation of index-fund fee drag and nominal versus real returns.","review_mode":false,"critical":false,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","financial-precision","canonical-house-style"]},
+    {"id":"financial-fintech-product-page","prompt_file":"prompts/financial-fintech-product-page.md","archetype":"fintech business treasury page","primary_outcome":"Persuasive treasury account page preserving APY, pass-through coverage limits, and settlement timing.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","financial-precision","discoverability-contract"]},
+    {"id":"science-structured-abstract","prompt_file":"prompts/science-structured-abstract.md","archetype":"IMRaD structured study abstract","primary_outcome":"Journal-grade structured abstract preserving exact statistics, sample size, and limits.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","scientific-precision"]},
+    {"id":"science-methods-results-edit","prompt_file":"prompts/science-methods-results-edit.md","archetype":"Methods and Results manuscript edit","primary_outcome":"Separates reproducible Methods from pure observed Results with zero Discussion bleed.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","scientific-precision"]},
+    {"id":"science-peer-review-rebuttal","prompt_file":"prompts/science-peer-review-rebuttal.md","archetype":"peer-review response letter","primary_outcome":"Point-by-point scholarly rebuttal accepting valid changes and defending retained choices.","review_mode":false,"critical":false,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","scientific-precision"]},
+    {"id":"science-public-study-explainer","prompt_file":"prompts/science-public-study-explainer.md","archetype":"general-audience science study article","primary_outcome":"Accessible study explainer that states uncertainty once cleanly without repetitive hedging.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","scientific-precision","canonical-house-style"]},
+    {"id":"geo-comparison-page","prompt_file":"prompts/geo-comparison-page.md","archetype":"indexable commercial comparison page","primary_outcome":"Balanced comparison page optimized for human buyers, AEO tables, RAG chunks, and AI agents.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","canonical-house-style","discoverability-contract"]},
+    {"id":"geo-informational-pillar","prompt_file":"prompts/geo-informational-pillar.md","archetype":"indexable informational pillar blog post","primary_outcome":"High-information-gain guide with BLUF capsule, semantic headings, and zero orphaned section pronouns.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","canonical-house-style","discoverability-contract"]},
+    {"id":"geo-agent-ready-product-page","prompt_file":"prompts/geo-agent-ready-product-page.md","archetype":"indexable product page with machine companions","primary_outcome":"Persuasive human hero paired with agent-parseable specs, SEO meta, visible-parity JSON-LD, and llms.txt block.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","canonical-house-style","discoverability-contract"]},
+    {"id":"geo-technical-api-guide","prompt_file":"prompts/geo-technical-api-guide.md","archetype":"indexable developer integration guide","primary_outcome":"Exact technical API reference structured for both developers and retrieval engines.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","discoverability-contract"]},
+    {"id":"geo-negative-control-private-spoken","prompt_file":"prompts/geo-negative-control-private-spoken.md","archetype":"private update and spoken intro negative control","primary_outcome":"Natural private memo and 45-second spoken intro with zero SEO, FAQ, or schema leakage.","review_mode":false,"critical":true,"domain_dimensions":[],"hard_gates":["factual-fidelity","no-subject-claim-invention","ready-copy-only","canonical-house-style","no-geo-leakage"]}
+  ]
+}

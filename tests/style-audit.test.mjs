@@ -116,6 +116,76 @@ test("habit warnings flag trailing so-clauses, source-as-document, and announcin
   assert.equal(quoted.findings.some((item) => item.rule === "trailing-so-clause"), false);
 });
 
+test("specialist registers allow domain terms of art and formal connectives without hard failure", () => {
+  const sci = auditText(
+    "The adjusted difference was statistically significant, and robust standard errors confirmed the estimate. Moreover, essential amino acids remained stable.",
+    { register: "scientific" },
+  );
+  assert.equal(sci.pass, true);
+  assert.equal(sci.hard_failure_count, 0);
+  assert.ok(sci.findings.some((item) => item.rule === "banned-connective:moreover" && item.severity === "warning"));
+  assert.equal(sci.findings.some((item) => item.rule === "banned-vocabulary:significant"), false);
+
+  const fin = auditText(
+    "Operating leverage improved margin while other comprehensive income declined; significant accounting policies are unchanged. In addition, debt leverage fell.",
+    { register: "financial" },
+  );
+  assert.equal(fin.pass, true);
+  assert.equal(fin.hard_failure_count, 0);
+
+  const leg = auditText(
+    "Within the Scope, the essential terms of the Agreement shall bind both parties, provided that either party may terminate upon significant prejudice where required by applicable law, and furthermore notices must be delivered in writing to the designated legal officer.",
+    { register: "legal" },
+  );
+  assert.equal(leg.pass, true);
+  assert.equal(leg.hard_failure_count, 0);
+  assert.equal(leg.findings.some((item) => item.rule === "sentence-over-28-words"), false);
+
+  // Pure AI hype still hard-fails in every specialist register.
+  const hypeInSci = auditText("This groundbreaking tapestry delves into cell dynamics.", { register: "scientific" });
+  assert.equal(hypeInSci.pass, false);
+  assert.ok(hypeInSci.findings.some((item) => item.rule === "banned-vocabulary:groundbreaking" && item.severity === "hard"));
+  assert.ok(hypeInSci.findings.some((item) => item.rule === "banned-vocabulary:tapestry" && item.severity === "hard"));
+});
+
+test("Markdown link URLs and table rows are masked from lexical and dash false positives", () => {
+  const markdown = [
+    "See [the reference](../../skills/agora/references/agora-craft.md) for details.",
+    "",
+    "| Column | Value | Notes |",
+    "| --- | --- | --- |",
+    "| Item | - | Robust notes inside table stay masked |",
+  ].join("\n");
+  const report = auditText(markdown, { register: "plain" });
+  assert.equal(report.pass, true);
+  assert.equal(report.hard_failure_count, 0);
+  assert.equal(report.findings.some((item) => item.rule === "spaced-hyphen-dash"), false);
+  assert.equal(report.findings.some((item) => item.rule === "sentence-over-28-words"), false);
+});
+
+test("2026 structural tells warn in plain prose without blocking valid copy", () => {
+  const sample = [
+    "The change had a cost.",
+    "A swap is no longer a private exchange. It is a request Helen approves.",
+    "Turns out teams quietly miss this step.",
+    "She puts it this way: keep it simple.",
+    "One tool. Zero friction. Complete control.",
+    "The queue grew. The floor filled. The staff waited. The owner changed rules.",
+  ].join("\n\n");
+  const report = auditText(sample, { register: "plain" });
+  assert.equal(report.pass, true);
+  for (const rule of [
+    "teaser-signpost",
+    "evolved-negative-parallelism:1",
+    "epistemic-crutch",
+    "announced-quote-lead-in",
+    "staccato-fragment-chain",
+    "opener-monotony",
+  ]) {
+    assert.ok(report.findings.some((item) => item.rule === rule && item.severity === "warning"), `expected warning ${rule}`);
+  }
+});
+
 test("CLI emits JSON and human reports without rewriting", async () => {
   const root = await mkdtemp(join(tmpdir(), "agora-style-audit-"));
   try {

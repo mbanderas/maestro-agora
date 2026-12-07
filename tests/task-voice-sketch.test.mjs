@@ -40,6 +40,10 @@ test("three to ten same-genre samples produce a fuller task-local sketch", () =>
   assert.equal(sketch.same_genre_samples, true);
   assert.match(sketch.confidence, /^task-local:/);
   assert.equal(sketch.certified, false);
+  assert.ok(Array.isArray(sketch.guidance_summary) && sketch.guidance_summary.length >= 3);
+  assert.ok(sketch.measurements.sentence_openings.distinct_classes >= 1);
+  assert.equal(typeof sketch.measurements.stance.questions_per_100_sentences, "number");
+  assert.equal(JSON.stringify(sketch).includes("I checked the draft."), false);
 });
 
 test("task samples can never be certified or accepted above ten", () => {

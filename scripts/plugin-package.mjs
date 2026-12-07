@@ -5,38 +5,11 @@ import { createHash } from "node:crypto";
 import { lstat, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { PLUGIN_FILES } from "./release-manifest.mjs";
+
+export { PLUGIN_FILES };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-
-// Deliberately independent of npm's broader distribution and the working tree.
-export const PLUGIN_FILES = [
-  ".codex-plugin/plugin.json",
-  "DISCLAIMER.md",
-  "LICENSE",
-  "PRIVACY.md",
-  "assets/icon.png",
-  "skills/agora/SKILL.md",
-  "skills/agora/agents/openai.yaml",
-  "skills/agora/references/agora-article-examples.md",
-  "skills/agora/references/agora-article-runtime.md",
-  "skills/agora/references/agora-case-studies.md",
-  "skills/agora/references/agora-case-study-runtime.md",
-  "skills/agora/references/agora-conversion.md",
-  "skills/agora/references/agora-conversion-runtime.md",
-  "skills/agora/references/agora-craft.md",
-  "skills/agora/references/agora-invest.md",
-  "skills/agora/references/agora-marketing.md",
-  "skills/agora/references/agora-marketing-runtime.md",
-  "skills/agora/references/agora-publication.md",
-  "skills/agora/references/agora-science.md",
-  "skills/agora/references/agora-voice.md",
-  "skills/agora/references/agora-writing-runtime.md",
-  "skills/agora/references/human-voice-editing-reference.md",
-  "skills/agora/scripts/article-typography-check.mjs",
-  "skills/agora/scripts/publication-audit.mjs",
-  "skills/agora-start/SKILL.md",
-  "skills/agora-start/agents/openai.yaml",
-].sort();
 
 export function validatePluginManifest(plugin) {
   assert.equal(plugin.name, "maestro-agora", "plugin name must stay stable");
@@ -89,11 +62,17 @@ async function readRegularFile(root, name) {
   return readFile(current);
 }
 
+const CRC32_TABLE = new Uint32Array(256);
+for (let index = 0; index < 256; index += 1) {
+  let value = index;
+  for (let bit = 0; bit < 8; bit += 1) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
+  CRC32_TABLE[index] = value >>> 0;
+}
+
 function crc32(bytes) {
   let crc = 0xffffffff;
-  for (const byte of bytes) {
-    crc ^= byte;
-    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+  for (let index = 0; index < bytes.length; index += 1) {
+    crc = CRC32_TABLE[(crc ^ bytes[index]) & 0xff] ^ (crc >>> 8);
   }
   return (crc ^ 0xffffffff) >>> 0;
 }

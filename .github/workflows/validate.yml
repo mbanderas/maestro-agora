@@ -32,3 +32,4 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm run release:check
+      - run: npm run test:archive

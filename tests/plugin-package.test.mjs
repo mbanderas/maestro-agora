@@ -6,6 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { buildPlugin, PLUGIN_FILES, validatePluginManifest } from "../scripts/plugin-package.mjs";
+import { SKILL_FILES } from "../scripts/release-manifest.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(await readFile(join(ROOT, ".codex-plugin", "plugin.json"), "utf8"));
@@ -60,9 +61,15 @@ test("submission ZIP is deterministic and preserves every packaged input byte", 
   const extracted = extractStoredZip(first.zip);
   assert.deepEqual([...extracted.keys()], PLUGIN_FILES);
   assert.ok(extracted.has(".codex-plugin/plugin.json"), "hidden manifest must survive archiving");
-  assert.equal([...extracted.keys()].filter((file) => file.startsWith("skills/agora/")).length, 19);
+  assert.equal([...extracted.keys()].filter((file) => file.startsWith("skills/agora/")).length, SKILL_FILES.length);
   assert.ok(extracted.has("skills/agora/references/agora-article-runtime.md"));
   assert.ok(extracted.has("skills/agora/references/agora-article-examples.md"));
+  assert.ok(extracted.has("skills/agora/references/agora-human-voice-runtime.md"));
+  assert.ok(extracted.has("skills/agora/references/agora-craft-runtime.md"));
+  assert.ok(extracted.has("skills/agora/references/agora-legal-runtime.md"));
+  assert.ok(extracted.has("skills/agora/references/agora-financial-runtime.md"));
+  assert.ok(extracted.has("skills/agora/references/agora-science-runtime.md"));
+  assert.ok(extracted.has("skills/agora/references/agora-discoverability-runtime.md"));
   for (const [name, bytes] of extracted) assert.deepEqual(bytes, await readFile(join(ROOT, name)), name);
 });
 
