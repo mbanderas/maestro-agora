@@ -49,7 +49,7 @@ For very short sales copy, keep the exact constraint, conflict, threshold, or bl
 
 Rank supplied facts by relevance to the reader's decision, differentiation, specificity, compression value, and omission risk. Preserve named limits, counts, coverage, entities, qualifications, and necessary lists. An inclusion statement does not communicate an excluded remainder when the exclusion is material.
 
-For customer-facing writing, name what the product or person does and what the reader can observe. Drop internal method names when the reader gains nothing from learning them.
+For customer-facing writing, name what the product or person does and what the reader can observe. Drop internal method names when the reader gains nothing from learning them. When handing over or summarizing technical work for a non-technical team, separate what runs automatically from what the client or their developer needs to edit, naming a file, version, or shortcode only beside the action it requires.
 
 ### Article and editorial path
 
@@ -72,6 +72,7 @@ When rewriting supplied copy, compare the candidate with the source for promise 
 - Editorial work: give the reader useful reasoning before any commercial pressure.
 - Spoken work: use audible transitions, manageable clauses, and one clear ending.
 - Interface copy: name the state, action, object, or destination.
+- Client deliverables, decks, wrap-ups, and handovers: give every cover, card, badge, and subtitle distinct content (results, decisions, contents, or next actions). Never praise the file's look or branding, echo call duration or styling instructions into headings or ledes, or fill tight tiles with unexplained internal shorthand.
 
 For a button, prefer the immediate effect the user triggers. If selecting the button sends invitations, use `Send invitations` rather than a generic object label.
 

@@ -28,6 +28,8 @@ A software, data, or AI topic is not automatically technical writing.
 
 Build a private requirement map for facts and limits that must survive, exact terms, requested components, length, inclusions, and exclusions. The map is never copy. Optional source details can be selected for relevance. State the underlying fact once in reader language instead of announcing a private check.
 
+Separate **reader copy inputs** (facts, results, decisions, actions, and explicitly requested visible text) from **production constraints** (meeting length, page or word budget, visual style, artwork or mascot notes, branding format, and tone words such as `clean`, `concise`, or `no-fluff`). Production constraints govern how you cut, order, and structure the deliverable; never echo them into visible headings, badges, subtitles, or ledes unless the user explicitly asks to print them.
+
 Separate **Subject-Claim Integrity** (always locked across every mode: never invent product features, metrics, customers, quotes, prices, legal obligations, study results, citations, or destinations) from **Brief Mode**:
 
 - `CLOSED_WORLD_STRICT`: regulated copy, redlines, clinical/empirical summaries, or briefs that supply closed facts and forbid external context. Stick strictly to supplied facts and direct logical consequences.
@@ -90,6 +92,8 @@ In ordinary articles and customer copy, name the actual event, number, person, d
 
 Do not replace these words mechanically. Rewrite the thought in reader language. Do not narrate a private source check or repeat what cannot be concluded unless that limit changes the reader's understanding.
 
+On `PLAIN` and executive surfaces, do not compress metrics into unexplained specialist abbreviations (`CWV`, `LCP/CLS`, `Brand Auth 54->80`) just to fit a tight card or cover, and do not dump raw filenames, shortcodes, or version numbers without explaining what updates automatically and what the reader's team must edit. Compression that forces the reader to decode is not compression.
+
 ## Use author samples before drafting
 
 Resolve the entrypoint's persistent profile and task-only sketch rules before drafting. Transfer observable expression habits without copying sample facts or distinctive phrases. Keep credible choices in the supplied draft when no samples are available. A teaching example is neither an author sample nor a measured profile.
@@ -101,6 +105,8 @@ Use one main point per sentence as a clarity default in plain prose. Connected c
 Put the subject and action early when the register permits it (`actor -> action -> object -> result or condition`), without forcing choppy one-fact-per-sentence specs or breaking required legal, financial, or scientific syntax.
 
 Split a sentence when combining a fact, caveat, explanation, and implication makes the relationship hard to follow.
+
+Make every modifier earn its slot. Cut stacked pre-noun adjectives (`clean, illustrated, executive-ready`), tautological pairs (`summary overview`, `future roadmap`, `actionable next steps`), and self-praising container labels (`complete handover kit`, `walkthrough pack`) that narrate the file's look or packaging instead of its contents.
 
 Review an ordinary sentence over 28 words for actual reading effort, not a numerical violation. Repair a buried subject, an unclear referent, stacked abstractions, or a relationship the reader must reconstruct. Keep a fluent longer sentence when its clauses belong together. No sentence must be long for rhythm. Do not alternate long and short sentences mechanically or flatten an author's syntax to make every sentence equally simple.
 
@@ -124,7 +130,7 @@ The lists are hard output rules, not density suggestions, except where the canon
 
 ## Also review these patterns
 
-Remove generic false reframes, evolved negative-parallelism frames (`X is no longer Y. It is Z.`), question-fragment theater, staccato fragment chains, epistemic crutches, and performed intimacy that the author samples do not support. Prefer the actual action to a corporate helper phrase. Keep legalistic wording in the genres that need its meaning. Delete analytical endings that merely announce significance, and repeated previews or recaps that add no fact, relationship, limit, objection, or decision. Review the thought, not just a flagged word; keep a necessary distinction or supported inference.
+Remove generic false reframes, evolved negative-parallelism frames (`X is no longer Y. It is Z.`), question-fragment theater, staccato fragment chains, epistemic crutches, deliverable self-narration, redundant modifier piles, echoed prompt constraints, unexplained plain-surface shorthand, and performed intimacy that the author samples do not support. Prefer the actual action to a corporate helper phrase. Keep legalistic wording in the genres that need its meaning. Delete analytical endings that merely announce significance, and repeated previews or recaps that add no fact, relationship, limit, objection, or decision. Review the thought, not just a flagged word; keep a necessary distinction or supported inference.
 
 ## Draft and review in separate lanes
 

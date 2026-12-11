@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "version": "2.1.0",
+  "title": "Cut deliverable self-narration, redundant modifiers, prompt-constraint leakage, and unexplained plain-surface shorthand",
+  "policy": "owner-approved-content-lock-v1",
+  "approval": {
+    "decision": "approved",
+    "basis": "explicit-release-request",
+    "approved_by": "mbanderas",
+    "recorded_at": "2026-12-11T02:45:33.087Z"
+  },
+  "blind_superiority": "not-established",
+  "npm_files": [
+    ".agents/plugins/marketplace.json",
+    ".claude-plugin/marketplace.json",
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "DISCLAIMER.md",
+    "LICENSE",
+    "PRIVACY.md",
+    "README.md",
+    "assets/agora-orbit.svg",
+    "assets/icon.png",
+    "assets/maestro-agora-banner.png",
+    "package.json",
+    "scripts/discoverability-audit.mjs",
+    "scripts/install.mjs",
+    "scripts/style-audit-core.mjs",
+    "scripts/style-audit.mjs",
+    "scripts/task-voice-sketch.mjs",
+    "scripts/voice-measure.mjs",
+    "scripts/voice/check.mjs",
+    "scripts/voice/features.mjs",
+    "scripts/voice/gates.mjs",
+    "scripts/voice/ingest.mjs",
+    "scripts/voice/lexicon.mjs",
+    "scripts/voice/pipeline.mjs",
+    "scripts/voice/profile.mjs",
+    "skills/agora-start/SKILL.md",
+    "skills/agora-start/agents/openai.yaml",
+    "skills/agora/SKILL.md",
+    "skills/agora/agents/openai.yaml",
+    "skills/agora/references/agora-article-examples.md",
+    "skills/agora/references/agora-article-runtime.md",
+    "skills/agora/references/agora-case-studies.md",
+    "skills/agora/references/agora-case-study-runtime.md",
+    "skills/agora/references/agora-conversion-runtime.md",
+    "skills/agora/references/agora-conversion.md",
+    "skills/agora/references/agora-craft-runtime.md",
+    "skills/agora/references/agora-craft.md",
+    "skills/agora/references/agora-discoverability-runtime.md",
+    "skills/agora/references/agora-financial-runtime.md",
+    "skills/agora/references/agora-human-voice-runtime.md",
+    "skills/agora/references/agora-invest.md",
+    "skills/agora/references/agora-legal-runtime.md",
+    "skills/agora/references/agora-marketing-runtime.md",
+    "skills/agora/references/agora-marketing.md",
+    "skills/agora/references/agora-publication.md",
+    "skills/agora/references/agora-science-runtime.md",
+    "skills/agora/references/agora-science.md",
+    "skills/agora/references/agora-voice.md",
+    "skills/agora/references/agora-writing-runtime.md",
+    "skills/agora/references/human-voice-editing-reference.md",
+    "skills/agora/scripts/article-typography-check.mjs",
+    "skills/agora/scripts/publication-audit.mjs"
+  ],
+  "plugin_files": [
+    ".codex-plugin/plugin.json",
+    "DISCLAIMER.md",
+    "LICENSE",
+    "PRIVACY.md",
+    "assets/icon.png",
+    "skills/agora-start/SKILL.md",
+    "skills/agora-start/agents/openai.yaml",
+    "skills/agora/SKILL.md",
+    "skills/agora/agents/openai.yaml",
+    "skills/agora/references/agora-article-examples.md",
+    "skills/agora/references/agora-article-runtime.md",
+    "skills/agora/references/agora-case-studies.md",
+    "skills/agora/references/agora-case-study-runtime.md",
+    "skills/agora/references/agora-conversion-runtime.md",
+    "skills/agora/references/agora-conversion.md",
+    "skills/agora/references/agora-craft-runtime.md",
+    "skills/agora/references/agora-craft.md",
+    "skills/agora/references/agora-discoverability-runtime.md",
+    "skills/agora/references/agora-financial-runtime.md",
+    "skills/agora/references/agora-human-voice-runtime.md",
+    "skills/agora/references/agora-invest.md",
+    "skills/agora/references/agora-legal-runtime.md",
+    "skills/agora/references/agora-marketing-runtime.md",
+    "skills/agora/references/agora-marketing.md",
+    "skills/agora/references/agora-publication.md",
+    "skills/agora/references/agora-science-runtime.md",
+    "skills/agora/references/agora-science.md",
+    "skills/agora/references/agora-voice.md",
+    "skills/agora/references/agora-writing-runtime.md",
+    "skills/agora/references/human-voice-editing-reference.md",
+    "skills/agora/scripts/article-typography-check.mjs",
+    "skills/agora/scripts/publication-audit.mjs"
+  ],
+  "inventory": {
+    "algorithm": "sha256-path-nul-file-sha256-lf-v1",
+    "root": ".",
+    "file_count": 56,
+    "files": [
+      {
+        "path": ".agents/plugins/marketplace.json",
+        "sha256": "ef3680beaa2adc04cbe3a8394ebacfba4a175c0e962afd5e0e4f583d0dfa0326"
+      },
+      {
+        "path": ".claude-plugin/marketplace.json",
+        "sha256": "c9aea80d5b139f9cead57760f9c4af318437b5e52236d35e217515f8ed1a1a2e"
+      },
+      {
+        "path": ".claude-plugin/plugin.json",
+        "sha256": "8e1c25cf9cc7f79b8f92929e5a2790724637dcc1f96a302171f398b2e81a166a"
+      },
+      {
+        "path": ".codex-plugin/plugin.json",
+        "sha256": "52ba4ae5fc4310b3270b29312a36d8957953dd5f7eb5242a77aec78abd504a6f"
+      },
+      {
+        "path": "DISCLAIMER.md",
+        "sha256": "3639688123ebde4584a7242ff8a787f8790f6fe67532d61bf1befc09511690e5"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "21be1f29e36b6dd5e1858c12c5060b0e02cbc9d8b11ed052340e0ff925e0ff3a"
+      },
+      {
+        "path": "PRIVACY.md",
+        "sha256": "ed38b627e6efb3cf0962a098eb3dbdc7edd8d0b3e1f03ac147f1e5b816cb6fa5"
+      },
+      {
+        "path": "README.md",
+        "sha256": "05c51a5c44484d00c0307cfc2a2faf78fd1cb0baed11b896bdfb12973ecae674"
+      },
+      {
+        "path": "assets/agora-orbit.svg",
+        "sha256": "54a6baa5e82e9ded03a4ff4edea221508febbbe44b9d586f63e00c0a787706a1"
+      },
+      {
+        "path": "assets/icon.png",
+        "sha256": "af40e5d99111d332f8db4b7c913c47de3f55a428e06b37b1765efca555223697"
+      },
+      {
+        "path": "assets/maestro-agora-banner.png",
+        "sha256": "6ec0150bd179dbd2a3194b4ec805d54d661cef8c7d08969b912668e3f1efc454"
+      },
+      {
+        "path": "package.json",
+        "sha256": "4f196c6b3849e12e0bc2116a6c63dbe210e802926075846f96a296261c000556"
+      },
+      {
+        "path": "scripts/discoverability-audit.mjs",
+        "sha256": "fd4cbaaf109716b0d9fc2941511508e972702363bd5a7efd9454effe497ccda9"
+      },
+      {
+        "path": "scripts/distribution-release-check.mjs",
+        "sha256": "fdb49068de1e608a777bc68f352c3258f139fb4b756ace62884487aca658443c"
+      },
+      {
+        "path": "scripts/external-artifact-manifest.mjs",
+        "sha256": "b65717275fa86e0b759e48bf6f4ea4723b99a8161c200aa366ee3dc086ca7f3f"
+      },
+      {
+        "path": "scripts/install.mjs",
+        "sha256": "c3985701b38d6fbffbb7dcd49508d345b76b7f193ba5fd8beb5d8b601a8f4a5a"
+      },
+      {
+        "path": "scripts/plugin-package.mjs",
+        "sha256": "b916f3ed79f1f9bd6a1a16276e9081eb855671b7914a0a7cc5da3a97563f1df0"
+      },
+      {
+        "path": "scripts/release-manifest.mjs",
+        "sha256": "6b2078a8681bfc3e527e057893ccd0bfaf1a903a13d55f6140d723c6abff9b81"
+      },
+      {
+        "path": "scripts/style-audit-core.mjs",
+        "sha256": "1e61b155c153a3f8ccb5cde9a17c53a8be73d52b053c2db1945f134b47d46d0b"
+      },
+      {
+        "path": "scripts/style-audit.mjs",
+        "sha256": "26a4883b909a53d00f1413250f665485e23a798606899069951ecd0cad2d83af"
+      },
+      {
+        "path": "scripts/task-voice-sketch.mjs",
+        "sha256": "fea7d38cca445ac8b7303f0edace81872de4db6e90ed7b59d5de953c28d08056"
+      },
+      {
+        "path": "scripts/voice-measure.mjs",
+        "sha256": "bd23a3be1a85e0058b2048794e75bad14c6bff267585838ec53228d059480d67"
+      },
+      {
+        "path": "scripts/voice/check.mjs",
+        "sha256": "e324d414ed2ea2af51c875e8e51453da230052c0011bf867797c01040dfebfdb"
+      },
+      {
+        "path": "scripts/voice/features.mjs",
+        "sha256": "89efd638544747ca04db0696014566933442d0776a0006bbd7ae87c338f696c3"
+      },
+      {
+        "path": "scripts/voice/gates.mjs",
+        "sha256": "023e12b97e6b120a90153583fc619ab4b9468fc48607a6b236fc3bdd874d2740"
+      },
+      {
+        "path": "scripts/voice/ingest.mjs",
+        "sha256": "0dbea25c7b68a36b432ce4255f9894aea467cc7b0bf66e2c6371994c6bfae763"
+      },
+      {
+        "path": "scripts/voice/lexicon.mjs",
+        "sha256": "5d9253c40ad62ef8387198ba30b1752920ee8ef43f67564d8c1420783a41437d"
+      },
+      {
+        "path": "scripts/voice/pipeline.mjs",
+        "sha256": "3d4d57e9184924f1470806ba2be650df780477213545a133fcf02eaa91d7b0c4"
+      },
+      {
+        "path": "scripts/voice/profile.mjs",
+        "sha256": "4f73285eeb6cdfa38e03801a70119d4bd5881fe8600c7e47896186e5af86d542"
+      },
+      {
+        "path": "skills/agora-start/SKILL.md",
+        "sha256": "858fd7581631d47f22a667085a06956a865fe3eaaf8e588979584b9ddeefe8ce"
+      },
+      {
+        "path": "skills/agora-start/agents/openai.yaml",
+        "sha256": "06092b67e091fc901e8e557a9bb8c8d7315859487aa436cfd65da90a66e44c1e"
+      },
+      {
+        "path": "skills/agora/SKILL.md",
+        "sha256": "edd03c3e115dc903106a4598a32ad4b22f6a39d8b6605ce6571dc10339a25494"
+      },
+      {
+        "path": "skills/agora/agents/openai.yaml",
+        "sha256": "4486bcc5e165a91e5933ce5d93a46b60d1e740b74a4d0dd468213592c89a71c4"
+      },
+      {
+        "path": "skills/agora/references/agora-article-examples.md",
+        "sha256": "2ac933eecf92ec5036c38ec374e6e5ce094e6a7685fba9f4723af77fa5caa557"
+      },
+      {
+        "path": "skills/agora/references/agora-article-runtime.md",
+        "sha256": "646274185c67883b7152748f1688df9134f5f3e6274d3a3f76449222f87e4712"
+      },
+      {
+        "path": "skills/agora/references/agora-case-studies.md",
+        "sha256": "f5b83fe2ee23571fd2fdc70552552095077cd63ad3659283ffa9c487456436a2"
+      },
+      {
+        "path": "skills/agora/references/agora-case-study-runtime.md",
+        "sha256": "d7be2a4184442f210473815cfa7b92a7e96f3d23c9d36266329f9e6d4746b722"
+      },
+      {
+        "path": "skills/agora/references/agora-conversion-runtime.md",
+        "sha256": "513521401110a1b536c7a1ef23cf9bdf44b08dbc06f186b02b04ee03172ed323"
+      },
+      {
+        "path": "skills/agora/references/agora-conversion.md",
+        "sha256": "59a06dcece635ef1956101d6afe39e95f29a4696f2432047fc6d50bc88a37e29"
+      },
+      {
+        "path": "skills/agora/references/agora-craft-runtime.md",
+        "sha256": "70d125af820fe3876331ef1dbd13695d34d34dd692af742260a6c302c8c33c99"
+      },
+      {
+        "path": "skills/agora/references/agora-craft.md",
+        "sha256": "e39be24c8024fbc78be08b8771885d4329d23fd59e7db02f5e877da9c009fc31"
+      },
+      {
+        "path": "skills/agora/references/agora-discoverability-runtime.md",
+        "sha256": "b29806a0ca8c3bd363d5b8b9556f9de103018f584437484c19704a47aa2af06d"
+      },
+      {
+        "path": "skills/agora/references/agora-financial-runtime.md",
+        "sha256": "4b397539f9a640750054bdf0856c20c813a32ed9528bb6a159966570c25b45f6"
+      },
+      {
+        "path": "skills/agora/references/agora-human-voice-runtime.md",
+        "sha256": "9887aca209aeb603eb0b8a51ea8d203de4e78cc56282fc0a20697aecef8fcbfc"
+      },
+      {
+        "path": "skills/agora/references/agora-invest.md",
+        "sha256": "869032ff873d66225f92ed3421f2eb60b8c1e3927aeb48bfcd4df3ad5efe7c9c"
+      },
+      {
+        "path": "skills/agora/references/agora-legal-runtime.md",
+        "sha256": "41e24fdf67f21bfd7f6a2a31f2957b28d2bd7a61e37e349423af4abd1f708a09"
+      },
+      {
+        "path": "skills/agora/references/agora-marketing-runtime.md",
+        "sha256": "a2f9675fac19e7b5322aef8788ab91680eab0c8846d9b2570b1bd4d8057bb2a9"
+      },
+      {
+        "path": "skills/agora/references/agora-marketing.md",
+        "sha256": "d141eb7f7187c5ce8b8e5ed96e121ee4e363107803829f08399ad86f05044454"
+      },
+      {
+        "path": "skills/agora/references/agora-publication.md",
+        "sha256": "72a157345570d2458427de95b0c69ec93808d2f61962d65fb658e8a5983e466f"
+      },
+      {
+        "path": "skills/agora/references/agora-science-runtime.md",
+        "sha256": "2ddc4d51157bb45cc06e33221e6405201777f96ae0f74a44a8019dfe09efaf31"
+      },
+      {
+        "path": "skills/agora/references/agora-science.md",
+        "sha256": "e402ee79cdba02d89d845665023b2fdbf70c685d8dc09561315449ecbe9c126e"
+      },
+      {
+        "path": "skills/agora/references/agora-voice.md",
+        "sha256": "e0f858315d9a687f46d6f92a7c6f2f58d4e6fa3a9e9b1ac3c1c652509b24f114"
+      },
+      {
+        "path": "skills/agora/references/agora-writing-runtime.md",
+        "sha256": "844c1c1418e2e389b8189aaf7b7edd860c4c2cd6dda53f69be4d62895511c55d"
+      },
+      {
+        "path": "skills/agora/references/human-voice-editing-reference.md",
+        "sha256": "afc04c1f1f6fda707199d855ef74cd937c566eaa383a84ad3b09eea620223270"
+      },
+      {
+        "path": "skills/agora/scripts/article-typography-check.mjs",
+        "sha256": "09469eb2cd35b40539ca85ccf75bb0a036637ca555b1fe6d6c47868473c70073"
+      },
+      {
+        "path": "skills/agora/scripts/publication-audit.mjs",
+        "sha256": "ceb133a707838fe5538eaa727189cdcf28e6395dacb5f8c139d670dbb83c8884"
+      }
+    ],
+    "sha256": "17db28e7dc8dc28d3a604a0e442fc59fa1f98a4ff54e11f85b559a22b584eb6e"
+  },
+  "core_sha256": "e0108bf293c782e899f56fcd6750fbf94eb7662575b89572b4f3130ab685dccc"
+}
