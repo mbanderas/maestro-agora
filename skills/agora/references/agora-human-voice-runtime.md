@@ -8,6 +8,8 @@ Write concrete, specific, genre-fit prose owned by the writer. No single word pr
 
 **The un-substitutable test:** if a paragraph could be pasted unchanged onto a different company, person, or study by swapping the name, rewrite it around concrete facts, mechanisms, numbers, dates, actions, or distinctions.
 
+**The container-vs-content test:** if a word, badge, or opener praises how the deliverable looks, echoes how the user asked for it, or repeats the heading or layout, cut it and state what is inside or what the reader does next.
+
 ## Global output bans
 
 Unless immutable verbatim text, code, identifiers, or an explicit legal, technical, brand, or user instruction requires preservation, generated copy must contain:
@@ -56,6 +58,20 @@ Modern models fail mostly on shape, cadence, and defensive meta-narration rather
   - **Reporting at the reader:** speak directly to the audience in the role the deliverable calls for instead of narrating from outside (`Most owners who signed up...`).
   - **Opener and paragraph monotony:** vary sentence openings naturally instead of running four consecutive `The ...`, `It ...`, or `When ...` sentences, and avoid repeating `**Bold Term:** sentence` bullets or identical paragraph lengths.
   - **Reader-homework endings:** finish on the material's real state, decision, or ask instead of quizzing the reader at the end.
+- **Deliverable self-narration, redundant packaging, and prompt-brief echoing:**
+  - **Cut container praise:** never describe polish, branding, format, or artwork to the person holding the file (`clean`, `co-branded`, `illustrated`, `styled`, `ready-to-use`, `turnkey`, `at-a-glance`, `all-in-one`, `executive-ready`, `built for day-to-day handover`, `complete kit`). State what it contains or enables, and stop.
+  - **Cut modifier piles and redundant doubling:** strip stacked praise adjectives, tautologies (`summary overview`, `future roadmap`, `actionable next steps`), and subtitles that echo the title. Keep only modifiers that change a decision.
+  - **Never echo production constraints into visible copy:** treat meeting duration (`45 minutes`), styling notes, tone words (`concise`, `no-fluff`), and session scaffolding (`call pack`, `keeps our call tight`, `00-05 MIN` badges) as editing rules, not copy, unless a schedule was requested.
+  - **Expand internal shorthand and tie technical details to reader action:** on `PLAIN` surfaces, expand specialist abbreviations (`CWV`, `LCP/CLS`, `Brand Auth`) unless native to the audience, skip cryptic `54->80` metric telemetry, and separate what updates automatically from what the team edits and when.
+
+## Before and after: cutting packaging word salad
+
+| Pattern | Cut | Keep |
+| --- | --- | --- |
+| Packaging fluff | `Clean, custom-illustrated Excel tracker built for day-to-day handover:` | `Lists every open draft, site fix, roadmap step, and outreach template.` |
+| Prompt leakage | `Call Pack: 45-Minute Walkthrough. Keeps our 45-minute call tight:` | `3-Month Wrap-Up: results, finished work, five decisions, and handover.` |
+| Internal shorthand | `100% Good CWV; Brand Auth 54->80` | `All measured pages pass Core Web Vitals; brand authority rose from 54 to 80.` |
+| Actionless file dump | `Entity Graph v1.5.0; [events_table] on /events/; refreshed /llms.txt.` | `/events/ updates automatically; your developer edits /llms.txt when adding new pages.` |
 
 ## Meaning preservation and typography
 

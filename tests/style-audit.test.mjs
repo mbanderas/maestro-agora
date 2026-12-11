@@ -186,6 +186,58 @@ test("2026 structural tells warn in plain prose without blocking valid copy", ()
   }
 });
 
+test("deliverable self-narration, prompt-constraint leakage, redundant word salad, and unexplained shorthand warn in plain prose", () => {
+  const flagged = auditText([
+    "3-MONTH WRAP-UP CALL PACK: 45-MINUTE WALKTHROUGH.",
+    "00-05 MIN: Opening.",
+    "This pack keeps our 45-minute call tight.",
+    "Clean, custom-illustrated Excel tracker built for day-to-day handover.",
+    "Co-branded 4-page illustrated guide for Slack.",
+    "Complete Handover Kit.",
+    "Executive summary overview with actionable next steps for the future roadmap.",
+    "A clean, modern, intuitive dashboard styled with Mascot.",
+    "100% Good CWV and Brand Auth 54->80 on the cover.",
+  ].join("\n\n"), { register: "plain" });
+
+  assert.equal(flagged.pass, true);
+  for (const rule of [
+    "deliverable-self-narration",
+    "prompt-constraint-leakage",
+    "redundant-modifier",
+    "adjective-stack",
+    "unexplained-shorthand",
+  ]) {
+    const hits = flagged.findings.filter((item) => item.rule === rule);
+    assert.ok(hits.length > 0, `expected warning ${rule}`);
+    assert.ok(hits.every((item) => item.severity === "warning"), `${rule} must stay advisory`);
+  }
+  assert.ok(flagged.findings.filter((item) => item.rule === "unexplained-shorthand").length >= 2);
+
+  // Clean rewritten copy, normal CTAs, expanded acronyms, and factual lists stay clean.
+  const clean = auditText([
+    "3-Month Wrap-Up: results, finished work, five decisions, and handover.",
+    "Lists every open draft, site fix, roadmap step, and outreach template.",
+    "4-page reference guide to pin in Slack or Notion.",
+    "Book a 15-minute call or send the complete report by Friday.",
+    "The clean energy report uses red, white, and blue markers.",
+    "Every measured page passes Core Web Vitals (CWV) speed checks, and brand authority rose from 54 to 80.",
+  ].join("\n\n"), { register: "plain" });
+
+  for (const rule of [
+    "deliverable-self-narration",
+    "prompt-constraint-leakage",
+    "redundant-modifier",
+    "adjective-stack",
+    "unexplained-shorthand",
+  ]) {
+    assert.equal(clean.findings.some((item) => item.rule === rule), false, `unexpected ${rule}: ${JSON.stringify(clean.findings)}`);
+  }
+
+  // Specialist technical register does not warn on native telemetry abbreviations.
+  const technical = auditText("LCP dropped to 1.8s with 100% Good CWV on /events/.", { register: "technical" });
+  assert.equal(technical.findings.some((item) => item.rule === "unexplained-shorthand"), false);
+});
+
 test("CLI emits JSON and human reports without rewriting", async () => {
   const root = await mkdtemp(join(tmpdir(), "agora-style-audit-"));
   try {

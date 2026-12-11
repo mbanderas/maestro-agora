@@ -177,7 +177,7 @@ Use the shipped `scripts/publication-audit.mjs`. Never improvise a cleaner, stri
 Before returning:
 
 1. Compare factual statements with the brief and trace every required fact, limit, exact term, attribution, uncertainty, component, structure, and ending to visible wording. Preserve quotation status and legal or technical meaning, along with financial and scientific precision.
-2. Rewrite the whole draft for first-read clarity, perspective lock, asymmetric weight, and reader-trust compression without flattening voice or register precision.
+2. Rewrite the whole draft for first-read clarity, perspective lock, asymmetric weight, and reader-trust compression without flattening voice or register precision. Cut deliverable self-narration, stacked or redundant modifiers, echoed prompt constraints (meeting duration, visual or styling notes, format labels), and unexplained internal shorthand or actionless technical dumps on `PLAIN` surfaces.
 3. Apply every mandatory rule from the canonical human-voice reference and compact human-voice runtime. Check task-sample and teaching-example phrase overlap; remove copied expression while preserving required quotations and exact terms.
 4. For `INDEXABLE_PUBLIC` deliverables, verify chunk self-containment (zero orphaned `H2`/`H3` opening pronouns), answer-first clarity, unambiguous agent-parseable facts, and visible-to-schema parity for any requested companion blocks.
 5. Check the requested length. For exact word-count work, use a counter when available and edit until the final integer matches.

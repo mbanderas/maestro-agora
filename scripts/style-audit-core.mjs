@@ -148,6 +148,55 @@ export const SOURCE_AS_DOCUMENT = /\b(?:the|this) (?:account|brief|source|notes?
 export const ANNOUNCING_SENTENCE = /^(?:I am|I'm) writing\b|^I (?:want|wanted) to (?:tell|let) you\b|\bHere(?: is|'s) what\b|^That is the (?:sequence|order|plan)\b[^\n]*:/gimu;
 export const EMPTY_ANALYTICAL_ENDINGS = /\bthis (?:demonstrates that|indicates the importance of|provides a strong foundation for|creates a clear pathway to|supports the broader objective of|aligns with|reinforces|reflects)\b/giu;
 
+// Deliverable self-narration, prompt-constraint leakage, redundant word-salad modifiers,
+// and unexplained plain-surface shorthand (advisory warnings in plain register).
+const DELIVERABLE_NOUNS = "(?:tracker|guide|kit|pack|deck|workbook|spreadsheet|report|summary|dashboard|template|document|slides?|sheet|handbook|playbook|roadmap|overview|checklist|brief|pdf|presentation|handover|handoff|package|toolkit|dossier)";
+const FORMAT_MODIFIERS = "(?:[\\p{L}0-9]+-(?:illustrated|styled|branded|themed|page)|\\d+-page|excel|pdf|notion|slack|handover|handoff|executive|client|team|visual|illustrated|branded|co-branded|reference|interactive)";
+export const DELIVERABLE_SELF_NARRATION = [
+  new RegExp(`\\b(?:clean|crisp|sleek|polished|co-branded|illustrated|styled|branded|visually\\s+(?:clean|clear|structured|rich)|complete)\\s*,\\s*(?:[\\p{L}0-9-]+\\s+){0,3}${DELIVERABLE_NOUNS}\\b`, "giu"),
+  new RegExp(`\\b(?:clean|crisp|sleek|polished|co-branded|illustrated|styled|branded)\\s+(?:${FORMAT_MODIFIERS}\\s+){0,3}${DELIVERABLE_NOUNS}\\b`, "giu"),
+  new RegExp(`\\bcomplete\\s+(?:${FORMAT_MODIFIERS}\\s+){0,2}(?:kit|pack|package|toolkit|handover|handoff|playbook)\\b`, "giu"),
+  /\b(?:built|designed|crafted|tailored|structured|formatted|packaged)\s+for\s+(?:day-to-day\s+(?:handover|handoff|use|reference)|easy\s+(?:scanning|reading|reference|handover|handoff|sharing)|quick\s+(?:scanning|reference|reading|review)|executive\s+(?:review|reading|scanning)|client\s+(?:handover|handoff|review))\b/giu,
+  /\b(?:co-branded|ready-to-use|plug-and-play|turnkey|at-a-glance|all-in-one|executive-ready|presentation-ready|board-ready|client-ready|handover-ready|share-ready|purpose-built)\b/giu,
+  /\b[\p{L}0-9]+-(?:illustrated|styled|themed)\b/giu,
+];
+export const PROMPT_CONSTRAINT_LEAKAGE = [
+  /\bkeeps?\s+(?:our|the|your|this)\s+(?:\d{1,3}[- ]minute\s+)?(?:call|meeting|session|walkthrough|review|sync)\s+(?:tight|focused|on\s+track|moving|short|concise|crisp)\b/giu,
+  /\b\d{1,3}[- ]minute\s+(?:walkthrough|deck|pack|review\s+deck|wrap-up|briefing\s+pack|call\s+pack)\b/giu,
+  /\b(?:call|walkthrough|review|wrap-up)\s+pack\b/giu,
+  /\b\d{2}\s*[-\u2013]\s*\d{2}\s*min(?:s|utes?)?\b/giu,
+  /\bstyled\s+(?:with|using)\s+(?!CSS\b|Tailwind\b|Sass\b|SCSS\b|HTML\b)[A-Z][\p{L}0-9-]+\b/gu,
+  /\b(?:with\s+the\s+new\s+artwork|(?:no-fluff|zero-fluff|jargon-free)\s+(?:summary|overview|guide|report|brief|recap|walkthrough|deck|pack))\b/giu,
+];
+export const REDUNDANT_MODIFIER = /\b(?:summary\s+overview|overview\s+summary|roadmap\s+plan|future\s+roadmap|actionable\s+next\s+steps|full\s+complete|key\s+essential|core\s+foundation|basic\s+fundamentals|past\s+history|advance\s+planning|added\s+bonus|mutual\s+collaboration|close\s+proximity|completely\s+eliminate|practical\s+actionable|clear\s+actionable|hands-on\s+practical|tangible\s+measurable|direct\s+immediate)\b/giu;
+export const VAGUE_PRAISE_ADJECTIVES = [
+  "actionable", "branded", "clean", "clear", "co-branded", "complete", "concise",
+  "crisp", "custom", "dynamic", "easy", "executive", "fast", "flexible", "focused",
+  "illustrated", "integrated", "interactive", "intuitive", "modern", "polished",
+  "powerful", "practical", "scalable", "simple", "sleek", "smart", "strategic",
+  "styled", "tailored", "unified",
+];
+const praiseAdjPattern = `(?:${VAGUE_PRAISE_ADJECTIVES.join("|")})`;
+export const ADJECTIVE_STACK = new RegExp(
+  `\\b${praiseAdjPattern}(?:\\s*,\\s*|\\s+and\\s+|\\s+)${praiseAdjPattern}(?:\\s*,\\s*(?:and\\s+)?|\\s+and\\s+|\\s+)${praiseAdjPattern}\\b`,
+  "giu",
+);
+export const COMPRESSED_METRIC_ARROW = /\b(?!Jan\b|Feb\b|Mar\b|Apr\b|May\b|Jun\b|Jul\b|Aug\b|Sep\b|Oct\b|Nov\b|Dec\b)(?:[A-Z]{2,5}|[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s+\d+(?:\.\d+)?%?\s*(?:->|\u2192)\s*\d+(?:\.\d+)?%?\b/gu;
+export const PLAIN_SHORTHAND_TERMS = [
+  { term: "CWV", pattern: /\bCWV\b/gu, expanded: /\bcore\s+web\s+vitals\b/iu, suggestion: "Core Web Vitals" },
+  { term: "LCP", pattern: /\bLCP\b/gu, expanded: /\blargest\s+contentful\s+paint\b/iu, suggestion: "Largest Contentful Paint" },
+  { term: "CLS", pattern: /\bCLS\b/gu, expanded: /\bcumulative\s+layout\s+shift\b/iu, suggestion: "Cumulative Layout Shift" },
+  { term: "INP", pattern: /\bINP\b/gu, expanded: /\binteraction\s+to\s+next\s+paint\b/iu, suggestion: "Interaction to Next Paint" },
+  { term: "TTFB", pattern: /\bTTFB\b/gu, expanded: /\btime\s+to\s+first\s+byte\b/iu, suggestion: "Time to First Byte" },
+  { term: "E-E-A-T", pattern: /\bE-E-A-T\b/gu, expanded: /\bexperience,\s+expertise,\s+authoritativeness\b/iu, suggestion: "plain credibility criteria" },
+  { term: "SERP", pattern: /\bSERPs?\b/gu, expanded: /\bsearch(?:\s+engine)?\s+results?\b/iu, suggestion: "search results" },
+  { term: "ROAS", pattern: /\bROAS\b/gu, expanded: /\breturn\s+on\s+ad\s+spend\b/iu, suggestion: "return on ad spend" },
+  { term: "MQL", pattern: /\bMQLs?\b/gu, expanded: /\bmarketing[- ]qualified\s+leads?\b/iu, suggestion: "marketing-qualified leads" },
+  { term: "AOV", pattern: /\bAOV\b/gu, expanded: /\baverage\s+order\s+value\b/iu, suggestion: "average order value" },
+  { term: "CAC", pattern: /\bCAC\b/gu, expanded: /\bcustomer\s+acquisition\s+cost\b/iu, suggestion: "customer acquisition cost" },
+  { term: "Brand Auth", pattern: /\b(?:Brand|Domain|Page)\s+Auth\b/gu, expanded: null, suggestion: "brand/domain/page authority" },
+];
+
 const HARD = "hard";
 const WARNING = "warning";
 const EXACT_START = "<!-- agora-style-audit: exact-start -->";
@@ -212,6 +261,60 @@ function maskRegisterCollocations(masked, register) {
 const scanRegex = (text, masked, regex, severity, category, rule, message, findings) => {
   regex.lastIndex = 0;
   for (const match of masked.matchAll(regex)) findings.push(finding(text, match, severity, category, rule, message));
+};
+
+const scanNonOverlapping = (text, masked, patterns, severity, category, rule, message, findings) => {
+  const claimed = [];
+  const overlaps = (start, end) => claimed.some(([left, right]) => start < right && end > left);
+  for (const pattern of patterns) {
+    pattern.lastIndex = 0;
+    for (const match of masked.matchAll(pattern)) {
+      const start = match.index;
+      const end = start + match[0].length;
+      if (overlaps(start, end)) continue;
+      claimed.push([start, end]);
+      findings.push(finding(text, match, severity, category, rule, message));
+    }
+  }
+};
+
+const unexplainedShorthandWarnings = (text, masked, findings) => {
+  const claimed = [];
+  const overlaps = (start, end) => claimed.some(([left, right]) => start < right && end > left);
+
+  COMPRESSED_METRIC_ARROW.lastIndex = 0;
+  for (const match of masked.matchAll(COMPRESSED_METRIC_ARROW)) {
+    const start = match.index;
+    const end = start + match[0].length;
+    claimed.push([start, end]);
+    findings.push(finding(
+      text,
+      match,
+      WARNING,
+      "register",
+      "unexplained-shorthand",
+      `Expand compressed metric telemetry "${match[0]}" into plain reader terms on non-technical surfaces.`,
+    ));
+  }
+
+  for (const entry of PLAIN_SHORTHAND_TERMS) {
+    if (entry.expanded && entry.expanded.test(masked)) continue;
+    entry.pattern.lastIndex = 0;
+    for (const match of masked.matchAll(entry.pattern)) {
+      const start = match.index;
+      const end = start + match[0].length;
+      if (overlaps(start, end)) continue;
+      claimed.push([start, end]);
+      findings.push(finding(
+        text,
+        match,
+        WARNING,
+        "register",
+        "unexplained-shorthand",
+        `Expand specialist shorthand "${match[0]}" into plain reader terms (for example, ${entry.suggestion}) on non-technical surfaces.`,
+      ));
+    }
+  }
 };
 
 const SPACED_HYPHEN_DASH = /(?<=\S)[ \t]+-{1,2}[ \t]+(?=\S)|(?<=\p{L})--(?=\p{L})/gu;
@@ -371,6 +474,11 @@ export function auditText(text, { register = "plain", exactTextRanges = [] } = {
     scanRegex(text, masked, ANNOUNCING_SENTENCE, WARNING, "structure", "announcing-sentence", "Review a sentence that announces what is coming instead of saying it.", findings);
     scanRegex(text, masked, TEASER_SIGNPOST, WARNING, "structure", "teaser-signpost", "Delete the teaser signpost and open on the concrete fact.", findings);
     scanRegex(text, masked, ANNOUNCED_QUOTE_LEAD_IN, WARNING, "structure", "announced-quote-lead-in", "Run the quote directly with plain attribution instead of announcing it.", findings);
+    scanNonOverlapping(text, masked, DELIVERABLE_SELF_NARRATION, WARNING, "wording", "deliverable-self-narration", "Cut container praise and packaging adjectives; state what the file contains or lets the reader do.", findings);
+    scanNonOverlapping(text, masked, PROMPT_CONSTRAINT_LEAKAGE, WARNING, "structure", "prompt-constraint-leakage", "Keep meeting duration, visual styling, and pack scaffolding as editing instructions rather than visible copy.", findings);
+    scanRegex(text, masked, REDUNDANT_MODIFIER, WARNING, "wording", "redundant-modifier", "Cut redundant modifier doubling so every word adds new information.", findings);
+    scanRegex(text, masked, ADJECTIVE_STACK, WARNING, "wording", "adjective-stack", "Cut stacked praise adjectives and replace them with concrete contents or actions.", findings);
+    unexplainedShorthandWarnings(text, masked, findings);
   }
 
   sentenceWarnings(text, masked, register, findings);

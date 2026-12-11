@@ -24,6 +24,7 @@ const [
   scienceRuntime,
   discoverabilityRuntime,
   articleRuntime,
+  marketingRuntime,
   canonical,
 ] = await Promise.all([
   read("skills/agora/SKILL.md"),
@@ -35,6 +36,7 @@ const [
   read("skills/agora/references/agora-science-runtime.md"),
   read("skills/agora/references/agora-discoverability-runtime.md"),
   read("skills/agora/references/agora-article-runtime.md"),
+  read("skills/agora/references/agora-marketing-runtime.md"),
   read("skills/agora/references/human-voice-editing-reference.md"),
 ]);
 
@@ -56,12 +58,27 @@ test("agora-human-voice-runtime stays synced to every canonical ban without dete
     "Modern epistemic crutches",
     "Naming the source as a document",
     "Obvious-consequence",
+    "The container-vs-content test",
+    "Deliverable self-narration, redundant packaging, and prompt-brief echoing",
+    "Cut modifier piles and redundant doubling",
+    "Never echo production constraints into visible copy",
+    "Expand internal shorthand and tie technical details to reader action",
+    "Before and after: cutting packaging word salad",
   ]) {
     assert.ok(humanVoiceRuntime.includes(modernTell), `human-voice runtime missing 2026 tell: ${modernTell}`);
   }
   assert.doesNotMatch(humanVoiceRuntime, /https?:\/\//);
   assert.doesNotMatch(humanVoiceRuntime, /Detector-Panel Protocol|Reusable LLM Editing Prompt|arxiv\.org/i);
   assert.ok(words(humanVoiceRuntime) < words(canonical) * 0.25, "compact human-voice runtime must stay under 25% of full canonical reference");
+});
+
+test("core runtimes separate production constraints from visible copy and block packaging fluff", () => {
+  assert.match(writingRuntime, /Separate \*\*reader copy inputs\*\*[\s\S]+from \*\*production constraints\*\*/);
+  assert.match(writingRuntime, /Make every modifier earn its slot/);
+  assert.match(writingRuntime, /do not compress metrics into unexplained specialist abbreviations/);
+  assert.match(marketingRuntime, /Client deliverables, decks, wrap-ups, and handovers/);
+  assert.match(marketingRuntime, /separate what runs automatically from what the client or their developer needs to edit/);
+  assert.match(skill, /Cut deliverable self-narration, stacked or redundant modifiers, echoed prompt constraints/);
 });
 
 test("agora-craft-runtime restores emotional persuasion and dual brief modes to ordinary SELL work", () => {
