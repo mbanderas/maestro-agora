@@ -74,6 +74,11 @@ test("agora-human-voice-runtime stays synced to every canonical ban without dete
 
 test("core runtimes separate production constraints from visible copy and block packaging fluff", () => {
   assert.match(writingRuntime, /Separate \*\*reader copy inputs\*\*[\s\S]+from \*\*production constraints\*\*/);
+  assert.match(writingRuntime, /plain-English/);
+  assert.match(writingRuntime, /easy-to-read/);
+  assert.match(writingRuntime, /Never announce a document's language or readability in its own title/);
+  assert.match(humanVoiceRuntime, /plain-English/);
+  assert.match(humanVoiceRuntime, /easy-to-read/);
   assert.match(writingRuntime, /Make every modifier earn its slot/);
   assert.match(writingRuntime, /do not compress metrics into unexplained specialist abbreviations/);
   assert.match(marketingRuntime, /Client deliverables, decks, wrap-ups, and handovers/);

@@ -238,6 +238,49 @@ test("deliverable self-narration, prompt-constraint leakage, redundant word sala
   assert.equal(technical.findings.some((item) => item.rule === "unexplained-shorthand"), false);
 });
 
+test("tone and readability prompt-constraint leakage warns in plain prose without clause-boundary false positives", () => {
+  for (const sample of [
+    "2030 Grant Program: Plain-English Grant Guide.",
+    "Plain English Q&A for the board.",
+    "Plain-English Q&As for leadership.",
+    "Easy-to-Read Budget Summary.",
+    "Easy-to-read FAQs for staff.",
+    "No-Fluff Grant Playbook.",
+    "Jargon-Free Pricing Deck.",
+    "Reader-Friendly Onboarding Handbook.",
+    "No-fluff guide.",
+  ]) {
+    const report = auditText(sample, { register: "plain" });
+    assert.equal(report.pass, true, `must remain advisory for: ${sample}`);
+    const hits = report.findings.filter((item) => item.rule === "prompt-constraint-leakage");
+    assert.equal(hits.length, 1, `expected 1 prompt-constraint-leakage warning for: ${sample} (got ${JSON.stringify(hits)})`);
+    assert.equal(hits[0].severity, "warning");
+  }
+
+  for (const sample of [
+    "Explain the repayment rules in plain English before signing.",
+    "Explain this in plain English before the guide arrives.",
+    "Explain it in plain English so the report makes sense.",
+    "Write in plain English for the brief.",
+    "Explain the rules in plain English using slides.",
+    "The copy is reader-friendly across every slide.",
+    "2030 Grant Program: Funding Playbook.",
+    "Send a short summary by Friday.",
+    "Publish a plain-English privacy policy alongside the contract.",
+  ]) {
+    const report = auditText(sample, { register: "plain" });
+    assert.equal(
+      report.findings.some((item) => item.rule === "prompt-constraint-leakage"),
+      false,
+      `unexpected prompt-constraint-leakage for: ${sample} (${JSON.stringify(report.findings)})`,
+    );
+  }
+
+  // Legal register permits plain-English disclosure references.
+  const legal = auditText("Attach a plain-English disclosure guide to the consumer notice.", { register: "legal" });
+  assert.equal(legal.findings.some((item) => item.rule === "prompt-constraint-leakage"), false);
+});
+
 test("CLI emits JSON and human reports without rewriting", async () => {
   const root = await mkdtemp(join(tmpdir(), "agora-style-audit-"));
   try {

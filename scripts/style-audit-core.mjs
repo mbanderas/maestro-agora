@@ -150,8 +150,13 @@ export const EMPTY_ANALYTICAL_ENDINGS = /\bthis (?:demonstrates that|indicates t
 
 // Deliverable self-narration, prompt-constraint leakage, redundant word-salad modifiers,
 // and unexplained plain-surface shorthand (advisory warnings in plain register).
-const DELIVERABLE_NOUNS = "(?:tracker|guide|kit|pack|deck|workbook|spreadsheet|report|summary|dashboard|template|document|slides?|sheet|handbook|playbook|roadmap|overview|checklist|brief|pdf|presentation|handover|handoff|package|toolkit|dossier)";
+const DELIVERABLE_NOUN_LIST = "tracker|guide|kit|pack|deck|workbook|spreadsheet|report|summary|dashboard|template|document|slides?|sheet|handbook|playbook|roadmap|overview|checklist|brief|pdf|presentation|handover|handoff|package|toolkit|dossier";
+const DELIVERABLE_NOUNS = `(?:${DELIVERABLE_NOUN_LIST})`;
 const FORMAT_MODIFIERS = "(?:[\\p{L}0-9]+-(?:illustrated|styled|branded|themed|page)|\\d+-page|excel|pdf|notion|slack|handover|handoff|executive|client|team|visual|illustrated|branded|co-branded|reference|interactive)";
+const TONE_ECHO_MODIFIERS = "(?:no[- ]fluff|zero[- ]fluff|jargon[- ]free|plain-english|simple-english|(?<!\\bin\\s+)(?:plain|simple)\\s+english|easy-to-read|easy-to-understand|reader-friendly|bite-sized)";
+const TONE_ECHO_STOPWORDS = "(?:a|an|the|this|that|these|those|to|for|of|in|on|at|by|with|without|from|into|onto|across|about|over|under|through|before|after|during|when|while|where|if|than|so|and|or|but|nor|yet|because|as|via|using|per|plus|versus|is|are|was|were|be|been|being|has|have|had|do|does|did|will|would|can|could|should|may|might|must|every|each|all|some|any|our|your|my|his|her|its|their|we|you|they|it|there|here|not|no)";
+const TONE_ECHO_TOPIC_TOKEN = `(?:(?!${TONE_ECHO_STOPWORDS}\\b)[\\p{L}0-9-]+\\s+)`;
+const TONE_ECHO_NOUNS = `(?:${DELIVERABLE_NOUN_LIST}|recap|walkthrough|explainer|briefing|q&as?|faqs?)`;
 export const DELIVERABLE_SELF_NARRATION = [
   new RegExp(`\\b(?:clean|crisp|sleek|polished|co-branded|illustrated|styled|branded|visually\\s+(?:clean|clear|structured|rich)|complete)\\s*,\\s*(?:[\\p{L}0-9-]+\\s+){0,3}${DELIVERABLE_NOUNS}\\b`, "giu"),
   new RegExp(`\\b(?:clean|crisp|sleek|polished|co-branded|illustrated|styled|branded)\\s+(?:${FORMAT_MODIFIERS}\\s+){0,3}${DELIVERABLE_NOUNS}\\b`, "giu"),
@@ -166,7 +171,8 @@ export const PROMPT_CONSTRAINT_LEAKAGE = [
   /\b(?:call|walkthrough|review|wrap-up)\s+pack\b/giu,
   /\b\d{2}\s*[-\u2013]\s*\d{2}\s*min(?:s|utes?)?\b/giu,
   /\bstyled\s+(?:with|using)\s+(?!CSS\b|Tailwind\b|Sass\b|SCSS\b|HTML\b)[A-Z][\p{L}0-9-]+\b/gu,
-  /\b(?:with\s+the\s+new\s+artwork|(?:no-fluff|zero-fluff|jargon-free)\s+(?:summary|overview|guide|report|brief|recap|walkthrough|deck|pack))\b/giu,
+  /\bwith\s+the\s+new\s+artwork\b/giu,
+  new RegExp(`\\b${TONE_ECHO_MODIFIERS}\\s+${TONE_ECHO_TOPIC_TOKEN}{0,2}${TONE_ECHO_NOUNS}\\b`, "giu"),
 ];
 export const REDUNDANT_MODIFIER = /\b(?:summary\s+overview|overview\s+summary|roadmap\s+plan|future\s+roadmap|actionable\s+next\s+steps|full\s+complete|key\s+essential|core\s+foundation|basic\s+fundamentals|past\s+history|advance\s+planning|added\s+bonus|mutual\s+collaboration|close\s+proximity|completely\s+eliminate|practical\s+actionable|clear\s+actionable|hands-on\s+practical|tangible\s+measurable|direct\s+immediate)\b/giu;
 export const VAGUE_PRAISE_ADJECTIVES = [
@@ -475,7 +481,7 @@ export function auditText(text, { register = "plain", exactTextRanges = [] } = {
     scanRegex(text, masked, TEASER_SIGNPOST, WARNING, "structure", "teaser-signpost", "Delete the teaser signpost and open on the concrete fact.", findings);
     scanRegex(text, masked, ANNOUNCED_QUOTE_LEAD_IN, WARNING, "structure", "announced-quote-lead-in", "Run the quote directly with plain attribution instead of announcing it.", findings);
     scanNonOverlapping(text, masked, DELIVERABLE_SELF_NARRATION, WARNING, "wording", "deliverable-self-narration", "Cut container praise and packaging adjectives; state what the file contains or lets the reader do.", findings);
-    scanNonOverlapping(text, masked, PROMPT_CONSTRAINT_LEAKAGE, WARNING, "structure", "prompt-constraint-leakage", "Keep meeting duration, visual styling, and pack scaffolding as editing instructions rather than visible copy.", findings);
+    scanNonOverlapping(text, masked, PROMPT_CONSTRAINT_LEAKAGE, WARNING, "structure", "prompt-constraint-leakage", "Keep meeting duration, visual styling, tone or readability notes, and pack scaffolding as editing instructions rather than visible copy.", findings);
     scanRegex(text, masked, REDUNDANT_MODIFIER, WARNING, "wording", "redundant-modifier", "Cut redundant modifier doubling so every word adds new information.", findings);
     scanRegex(text, masked, ADJECTIVE_STACK, WARNING, "wording", "adjective-stack", "Cut stacked praise adjectives and replace them with concrete contents or actions.", findings);
     unexplainedShorthandWarnings(text, masked, findings);
