@@ -61,7 +61,7 @@ Modern models fail mostly on shape, cadence, and defensive meta-narration rather
 - **Deliverable self-narration, redundant packaging, and prompt-brief echoing:**
   - **Cut container praise:** never describe polish, branding, format, or artwork to the person holding the file (`clean`, `co-branded`, `illustrated`, `styled`, `ready-to-use`, `turnkey`, `at-a-glance`, `all-in-one`, `executive-ready`, `built for day-to-day handover`, `complete kit`). State what it contains or enables, and stop.
   - **Cut modifier piles and redundant doubling:** strip stacked praise adjectives, tautologies (`summary overview`, `future roadmap`, `actionable next steps`), and subtitles that echo the title. Keep only modifiers that change a decision.
-  - **Never echo production constraints into visible copy:** treat meeting duration (`45 minutes`), styling notes, tone words (`concise`, `no-fluff`), and session scaffolding (`call pack`, `keeps our call tight`, `00-05 MIN` badges) as editing rules, not copy, unless a schedule was requested.
+  - **Never echo production constraints into visible copy:** treat meeting duration (`45 minutes`), styling notes, tone or readability words (`concise`, `succinct`, `no-fluff`, `plain-English`, `easy-to-read`), and session scaffolding (`call pack`, `keeps our call tight`, `00-05 MIN` badges) as editing rules, not titles or copy, unless requested.
   - **Expand internal shorthand and tie technical details to reader action:** on `PLAIN` surfaces, expand specialist abbreviations (`CWV`, `LCP/CLS`, `Brand Auth`) unless native to the audience, skip cryptic `54->80` metric telemetry, and separate what updates automatically from what the team edits and when.
 
 ## Before and after: cutting packaging word salad
